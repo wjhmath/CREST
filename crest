@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+base="$(cd -- "$repo/../.." && pwd -P)"
+source "$base/miniconda3/etc/profile.d/conda.sh"
+conda activate "$base/RARECELL/rarecell_env"
+exec "$base/RARECELL/rarecell_env/bin/python" -I -B "$repo/crest.py" "$@"
+

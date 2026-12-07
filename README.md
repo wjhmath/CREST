@@ -1,25 +1,51 @@
-# CREST 终稿代码与既有结果复现
+# CREST 实验图复跑仓库
 
-超算上的独立 Git 工作目录。按 11 月 28 日终稿编号索引 8 张主图和 4 张补图。代码来源、已有结果和正式稿件的位置都可以用同一个入口查询。
+本仓库从超算现存的冻结结果复跑图 2–8 和补图 S1–S4，共 11 张图、17 个图页。图件依据 2026 年 11 月 28 日稿件。原预测、分区、坐标、评分和工作簿均保存在超算原路径。入口只调用绘图代码和图面核验，生成的文件写入超算上新的 `crest_final_run_*`。
+
+## 快速开始
+
+在超算登录终端，从本仓库根目录执行。
 
 ```bash
-./reproduce.sh list
-./reproduce.sh show F8
-./reproduce.sh check
-./reproduce.sh verify
+./crest list
+./crest show F3
+./crest check
+./crest verify
 ```
 
-`check` 核验本目录、上一步的稿件与审计清单、正式图件、归位代码、已有结果引用。`verify` 还从已保存的输入、预测和分区重新计算统计及汇总，逐表对照上一步封存的记录和随稿工作簿。也可传入图号，例如 `./reproduce.sh verify F2` 或 `./reproduce.sh verify F3 S4`。相关图共用以下核验程序。
-
-| 图件 | 运行范围 |
+| 命令 | 行为 |
 |---|---|
-| F1 | 核对正式 PDF 和核心源码的指纹。 |
-| F2 | 核对原计数、模拟数据、660 份已有预测、420 份分区、正式工作簿及 99 根柱的图面数值。 |
-| F3、S1、S2 | 核对真实基准预测和输入的 ID，重新计算保存预测与正式工作簿的检测、分区统计及图谱数值。 |
-| F4–F8、S3、S4 | 核对个案、消融与分辨率分析的既有结果、正式工作簿、附加数据与空间坐标。 |
+| `./crest list` | 列出 11 张实验图和入口。 |
+| `./crest show F3` | 查看图号对应的脚本、论文文件、冻结结果路径和 SHA-256。 |
+| `./crest env` | 打印该入口实际加载的库、字体及系统工具版本。 |
+| `./crest check [图号…]` | 核验代码清单、环境和已锁定的冻结文件。 |
+| `./crest draw [图号…]` | 从冻结结果重绘。省略图号时画全部 11 张。 |
+| `./crest verify [图号…]` | 在新目录重绘，核对实际读取路径、冻结结果指纹和已逐页对照论文的 PDF。 |
+ 
+例如 `./crest verify F2 S4` 仅复跑图 2 和 S4。每次运行生成独立的 `validation.json`、逐图日志和文件访问轨迹。整套验证将新输出与第三步已经过两种 PDF 引擎逐页核验的重绘件对照。同一页的 PDF 对象和图形流一致即通过，存在结构差异时再比较实际像素。原稿 PDF 的指纹独立核验。图 3 的独立重绘版也纳入验证。
 
-入口沿用超算的 `rarecell_env`。每次核验输出到审计目录下新建的 `step02_check_*`，结果见其中的 `validation.json`。独立重核只执行 `verify/` 中的读取与统计代码，使用现存预测和论文资料。结果按记录精度对照，终稿 Fig. 2b 两个空预测重复的六个得分按正式口径为零。
+## 运行环境
 
-[图件索引](figures.tsv) 对应正式 PDF、论文页和证据报告。[已有结果位置](figure_results.tsv) 对已有文件登记 SHA-256，对目录登记存放位置。逐文件的原预测及数据对照见 [终稿追溯](../final_trace_20261207/README.md)。
+入口从同级超算项目调用既有 Miniconda，激活 `/home/liyang/BioJiaheWang/RARECELL/rarecell_env` 并用该环境的 Python 运行。当前环境为 Python 3.9.23、Matplotlib 3.9.4、NumPy 1.24.4、pandas 2.3.1、SciPy 1.13.1、openpyxl 3.1.5、PyMuPDF 1.24.14、Pillow 11.3.0。绘图使用 Agg，数值库限制单线程。Liberation Sans、DejaVu Sans、Poppler 和 strace 的实际路径、版本及字体指纹在 [运行环境清单](config/environment.json)。图 6 的入口另设置原稿导出时区 Asia/Shanghai。
 
-[源代码表](figure_sources.tsv) 登记每份源码的原始路径、用途、证据和指纹。`historical/` 按项目原路径保存所选源码快照。部分早期运行入口会训练、下载资料或向历史目录写入文件，作为查阅材料保存。`verify/` 的脚本用来独立核对已有结果。终稿 PDF 可直接从上一步封存目录取回。F1 原生设计文件、S4 最终八面板绘图程序及一份早期 MAIN6 包装脚本仍缺少可验证的原件。图 6 的 v14 源码有原运行清单，且保存的历史图与终稿同指纹。其他历史渲染器适用其各自记录的图版。
+环境记录来自解释器实际加载的模块。已有 Conda 环境、字体以及 HPC 原路径足以执行本仓库。
+
+## 图件和冻结结果
+
+[逐图入口和终稿页码](config/experimental_figures.tsv) 给出每张图的脚本及论文页码。[冻结读取清单](config/frozen_inputs.tsv) 锁定每个运行依赖的路径和 SHA-256，路径起点为 `/home/liyang/BioJiaheWang/`。[历史结果索引](config/upstream_results.tsv) 接回上游预测、坐标和统计来源。每张图的具体说明如下。
+
+| 图件 | 冻结结果与绘图范围 |
+|---|---|
+| [F2](figures/F2/README.md) | MAIN6 历史预测经核验后的终稿工作簿，含 2b 对两次空预测的六个零分。 |
+| [F3](figures/F3/README.md) | FINAL20 指标、冻结视网膜 UMAP 和逐细胞判定。主交付使用与论文对照过的历史 3b 图层，独立版按保存坐标和判定绘制 3b。 |
+| [F4](figures/F4/README.md) | 胰腺 v3 冻结坐标及表达矩阵、v4 β 细胞评分和通路表。 |
+| [F5](figures/F5/README.md) | 肾损伤、外部 RNA 及 Xenium v7 输入清单，使用保存的 t-SNE 坐标、校准和邻域表。 |
+| [F6](figures/F6/README.md) | v13 蛋白组冻结结果和 v14 渲染器。 |
+| [F7](figures/F7/README.md) | 小鼠脑 Xenium v13/v15 源表、保存的坐标与 ROI 边界、已对齐的历史判定。 |
+| [F8](figures/F8/README.md) | 黑色素瘤 v18–v21 上游清单、冻结细胞和克隆表、已核验的 v22 绘图器。 |
+| [S1](figures/S1/README.md) | FINAL20 正式汇总工作表、各方法的可用分母及共同设置的分区结果。 |
+| [S2](figures/S2/README.md) | 冻结图谱矩阵、七页顺序和终稿工作表。 |
+| [S3](figures/S3/README.md) | 已封存的 45 条消融成绩，逐数据集配对后计算十根柱。 |
+| [S4](figures/S4/README.md) | 270 条已匹配的 Leiden 和 CREST 评分重画八面板，逐条核对正式工作簿与 84 个数据矢量对象。 |
+
+F2、F3、S1、S2 的历史布局脚本从本仓库读取。个案中仍按原运行清单读取超算的历史绘图代码及冻结数据，实际使用的文件均在清单中锁定。代码版本和更早的实验溯源见先前的 Git 提交与 `final_trace_20261207`。S4 当前入口是重新编写的八面板重绘程序。早期模拟包装脚本的原路径和文件大小已存证，图 2 复跑读取冻结结果。

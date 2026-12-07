@@ -1,0 +1,314 @@
+"""Run and verify the preserved CREST experimental figures on the HPC."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+REPO=Path(__file__).resolve().parent
+AUDIT=REPO.parent
+BASE=AUDIT.parent
+PROJECT=BASE/"RARECELL"
+ENV=PROJECT/"rarecell_env"
+PAPER=AUDIT/"final_trace_20261207"
+STEP03=AUDIT/"step03_figure_reproduction_20261208"
+CONFIG=REPO/"config"
+GIT=BASE/"miniconda3/bin/git"
+PACKAGES=("numpy", "pandas", "matplotlib", "PIL", "fitz", "openpyxl", "scipy", "h5py")
+ENV_VARIABLES={"OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","MPLBACKEND":"Agg"}
+SUCCESS_OPEN=re.compile(r' (?:open|openat)\(.*\)\s+=\s+\d+<(/[^>]+)>')
+EXECUTED=re.compile(r'\bexecve\("([^"]+)".*\)\s+=\s+0')
+LOADER_ROOTS=(PROJECT,PAPER,STEP03)
+FIGURE_LOCK_FIELDS=("figure","path","sha256","role","evidence")
+
+def digest(path):
+    d=hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda:f.read(2**20),b""):
+            d.update(block)
+    return d.hexdigest()
+
+def rows(path):
+    with path.open(newline="",encoding="utf-8") as f:
+        return list(csv.DictReader(f,delimiter="\t"))
+
+def json_file(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def save_json(path,value):
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def repository_file(relative):
+    path=(REPO/relative).resolve()
+    if REPO not in path.parents:
+        raise ValueError(f"仓库路径超出范围 {relative}")
+    return path
+
+def hpc_file(relative):
+    path=(BASE/relative).resolve()
+    if BASE not in path.parents:
+        raise ValueError(f"冻结路径超出项目范围 {relative}")
+    return path
+
+def figure_rows():
+    return {row["figure"]:row for row in rows(CONFIG/"experimental_figures.tsv")}
+
+def environment(folder):
+    cache=folder/"env_cache"
+    cache.mkdir(exist_ok=True)
+    os.environ.update(MPLCONFIGDIR=str(cache),MPLBACKEND="Agg")
+    modules={}
+    for key in PACKAGES:
+        module=importlib.import_module(key)
+        version=getattr(module,"__version__",None) or getattr(module,"VersionBind",None)
+        modules[key]={"version":version,"loaded_from":module.__file__}
+    from matplotlib import font_manager
+    fonts={}
+    for name,weight in (("Liberation Sans","normal"),("Liberation Sans","bold"),("Liberation Sans","italic"),
+                        ("DejaVu Sans","normal")):
+        font=Path(font_manager.findfont(font_manager.FontProperties(family=name,weight=weight if weight!="italic" else "normal",
+                                     style="italic" if weight=="italic" else "normal"),fallback_to_default=False))
+        fonts[name+" "+weight]={"path":str(font),"sha256":digest(font)}
+    poppler=subprocess.run(["pdftoppm","-v"],capture_output=True,text=True,check=True).stderr.splitlines()[0]
+    strace=subprocess.check_output(["strace","-V"],text=True).splitlines()[0]
+    return {
+        "python_executable":sys.executable,"python":platform.python_version(),"prefix":sys.prefix,
+        "architecture":platform.machine(),"matplotlib_mode":"Agg","libraries":modules,
+        "freetype":importlib.import_module("matplotlib.ft2font").__freetype_version__,
+        "fonts":fonts,"tools":{"pdftoppm":poppler,"strace":strace},"thread_limits":ENV_VARIABLES,
+    }
+
+def commit_id():
+    return subprocess.check_output([str(GIT),"-C",str(REPO),"rev-parse","HEAD"],text=True).strip()
+
+def same_pdf_objects(first,second):
+    import fitz
+    with fitz.open(first) as old, fitz.open(second) as new:
+        if old.page_count!=new.page_count or old.xref_length()!=new.xref_length():
+            return False
+        omit=[]
+        for doc in (old,new):
+            kind,value=doc.xref_get_key(-1,"Info")
+            omit.append(int(value.split()[0]) if kind=="xref" else None)
+        if omit[0]!=omit[1]:
+            return False
+        for ref in range(1,old.xref_length()):
+            if ref==omit[0]:
+                continue
+            if old.xref_object(ref,compressed=True)!=new.xref_object(ref,compressed=True):
+                return False
+            if old.xref_stream_raw(ref)!=new.xref_stream_raw(ref):
+                return False
+        return True
+
+def render_hashes(path):
+    import fitz
+    with fitz.open(path) as doc:
+        return [hashlib.sha256(page.get_pixmap(dpi=144,alpha=False).samples).hexdigest() for page in doc]
+
+def observe(trace):
+    files=set()
+    programs=set()
+    with trace.open(encoding="utf-8",errors="replace") as f:
+        for line in f:
+            opening=SUCCESS_OPEN.search(line)
+            if opening:
+                path=Path(opening.group(1))
+                if any(root in path.parents for root in LOADER_ROOTS) and ENV not in path.parents and path.is_file():
+                    relative=path.relative_to(BASE)
+                    # Fontconfig also indexes fonts of other installed environments.
+                    # Active font files are pinned in environment.json.
+                    font_scan=relative.parts[:3]==("RARECELL","benchmark","envs") and (
+                        "fonts" in relative.parts or "fontconfig" in relative.parts)
+                    if not font_scan:
+                        files.add(relative.as_posix())
+            executed=EXECUTED.search(line)
+            if executed:
+                programs.add(executed.group(1))
+    return sorted(files),sorted(programs)
+
+def draw_one(figure,row,destination):
+    directory=destination/figure
+    logpath=destination/f"{figure}.log"
+    trace=destination/f"{figure}.strace"
+    control=destination/"runtime"/figure
+    control.mkdir(parents=True)
+    for name in ("mpl","cache","tmp"):
+        (control/name).mkdir()
+    env=dict(os.environ,**ENV_VARIABLES,PATH="/usr/bin:/bin",CREST_FINAL_REPO=str(REPO),CREST_DRAW_RUN=str(destination),
+             MPLCONFIGDIR=str(control/"mpl"),XDG_CACHE_HOME=str(control/"cache"),TMPDIR=str(control/"tmp"))
+    entry=repository_file(row["entry"])
+    if entry.name=="render.py":
+        directory.mkdir()
+        script=directory/"render.py"
+        shutil.copyfile(entry,script)
+        arguments=[]
+    else:
+        # Preserve the HPC audit root expected by the Stage 3 entrypoints.
+        staged_entry=destination/f".entry_{figure}"
+        staged_entry.mkdir()
+        script=staged_entry/entry.name
+        shutil.copyfile(entry,script)
+        if figure in ("F4","F5","F6"):
+            directory.mkdir()
+            arguments=[str(directory/"terminal_run")]
+        else:
+            arguments=["--out",str(directory)]
+            if figure=="S4":
+                directory.mkdir()
+    command=["strace","-f","-y","-s","4096","-e","trace=open,openat,creat,execve",
+             "-o",str(trace),sys.executable,"-I","-B",str(REPO/"figures/run_frozen.py"),str(script),*arguments]
+    with logpath.open("w",encoding="utf-8") as log:
+        status=subprocess.run(command,env=env,cwd=destination,stdout=log,stderr=subprocess.STDOUT)
+    result=directory/row["declared_output"]
+    if status.returncode or not result.is_file():
+        raise RuntimeError(f"{figure} 重绘失败，见 {logpath}")
+    if result.parent!=directory:
+        result=Path(shutil.copyfile(result,directory/"reproduced.pdf"))
+    opened, programs=observe(trace)
+    record={"figure":figure,"output":str(result.relative_to(destination)),
+            "sha256":digest(result),"observed_frozen_reads":opened,"executables":programs}
+    save_json(directory/"run_files.json",record)
+    print(f"{figure} 生成 {result}",flush=True)
+    return record
+
+def verify_one(row,record,destination):
+    f=row["figure"]
+    result=destination/record["output"]
+    frozen=hpc_file(row["frozen_rebuild"])
+    direct=hpc_file(row["paper_figure"])
+    same_objects=same_pdf_objects(result,frozen)
+    if not same_objects and render_hashes(result)!=render_hashes(frozen):
+        raise ValueError(f"{f} 新输出与经论文核验的重绘底稿有实质差异")
+    record["previously_validated_output_match"]="PDF page objects and streams" if same_objects else "144 dpi images"
+    record["page_count"]=int(row["checked_pages"])
+    record["paper_reference"]=row["paper_figure"]
+    record["paper_sha256"]=digest(direct)
+    record["paper_pdf_byte_identical"]=record["sha256"]==record["paper_sha256"]
+    if f=="F3":
+        actual=(destination/f/"independent.pdf")
+        known=STEP03/"F3/independent.pdf"
+        if not same_pdf_objects(actual,known) and render_hashes(actual)!=render_hashes(known):
+            raise ValueError("F3 独立 3b 版与经核验底稿不同")
+        record["figure_3_independent_version_verified"]=True
+    return record
+
+def render_selected(requested,catalog,destination):
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        tasks=[pool.submit(draw_one,fig,catalog[fig],destination) for fig in requested]
+        return [task.result() for task in tasks]
+
+def check_locked(targets,catalog):
+    subprocess.run(["sha256sum","--quiet","-c","SHA256SUMS"],cwd=REPO,check=True)
+    files={}
+    by_figure={key:set() for key in targets}
+    lock=rows(CONFIG/"frozen_inputs.tsv")
+    for row in lock:
+        key=row["figure"]
+        if key not in by_figure:
+            continue
+        path=row["path"]
+        by_figure[key].add(hpc_file(path).relative_to(BASE).as_posix())
+        if path in files and files[path]!=row["sha256"]:
+            raise ValueError(f"重复路径的冻结指纹不同 {path}")
+        files[path]=row["sha256"]
+    for key in targets:
+        if not by_figure[key]:
+            raise ValueError(f"{key} 缺少冻结读取清单")
+        for path,checksum in ((catalog[key]["paper_figure"],catalog[key]["paper_figure_sha256"]),
+                              (catalog[key]["frozen_rebuild"],catalog[key]["frozen_rebuild_sha256"])):
+            if files.get(path)!=checksum:
+                raise ValueError(f"{key} 缺少已经核对的图件指纹 {path}")
+    for name,expected in files.items():
+        path=hpc_file(name)
+        if digest(path)!=expected:
+            raise ValueError(f"冻结文件 SHA-256 有差异 {path}")
+    return by_figure,len(files)
+
+def report_run(command,requested,catalog):
+    destination=Path(tempfile.mkdtemp(prefix="crest_final_run_",dir=AUDIT))
+    print(f"超算输出目录 {destination}",flush=True)
+    receipt={
+        "status":"RUNNING","utc":datetime.now(timezone.utc).isoformat(),"command":command,
+        "repo_commit":commit_id(),"repo_manifest_sha256":digest(REPO/"SHA256SUMS"),
+        "requested_figures":requested,"figures":[],
+    }
+    try:
+        expected=json_file(CONFIG/"environment.json")
+        measured=environment(destination)
+        save_json(destination/"environment.json",measured)
+        if measured!=expected:
+            differences=[k for k in expected if measured.get(k)!=expected[k]]
+            raise ValueError(f"当前环境和锁定的超算环境不同，见 {destination/'environment.json'}。差异 {' '.join(differences)}")
+        frozen,n=check_locked(requested,catalog)
+        receipt["unique_frozen_paths_checked"]=n
+        if command in ("draw","verify"):
+            for record in render_selected(requested,catalog,destination):
+                key=record["figure"]
+                unknown=set(record["observed_frozen_reads"])-frozen[key]
+                if unknown:
+                    raise ValueError(f"{key} 读取了未登记的文件 {sorted(unknown)}")
+                if not set(record["executables"])<= {sys.executable,"/usr/bin/fc-list"}:
+                    raise ValueError(f"{key} 调用了意外程序 {record['executables']}")
+                if command=="verify":
+                    record=verify_one(catalog[key],record,destination)
+                receipt["figures"].append(record)
+            check_locked(requested,catalog)
+        receipt["status"]="PASS"
+    except Exception as exc:
+        receipt["status"]="FAIL"
+        receipt["error"]=str(exc)
+        raise
+    finally:
+        save_json(destination/"validation.json",receipt)
+    print(f"已通过 {destination/'validation.json'}",flush=True)
+
+def main():
+    catalog=figure_rows()
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest="command",required=True)
+    sub.add_parser("list",help="列出 11 张实验图")
+    show=sub.add_parser("show",help="列出指定图的代码、冻结结果及指纹")
+    show.add_argument("figure",choices=catalog)
+    sub.add_parser("env",help="读取当前实际加载的库、字体及工具版本")
+    for name,help in (("check","校验环境和冻结文件"),("draw","读取冻结数据重新作图"),
+                      ("verify","重绘并与已对照论文的图件核验")):
+        new=sub.add_parser(name,help=help)
+        new.add_argument("figures",nargs="*",metavar="FIGURE")
+    args=parser.parse_args()
+    if args.command=="list":
+        for key,row in catalog.items():
+            print(f"{key}\t{row['experiment']}\t{row['entry']}")
+    elif args.command=="env":
+        with tempfile.TemporaryDirectory(prefix=".crest_env_",dir=AUDIT) as temp:
+            print(json.dumps(environment(Path(temp)),ensure_ascii=False,indent=2))
+    elif args.command=="show":
+        row=catalog[args.figure]
+        print(json.dumps(row,ensure_ascii=False,indent=2))
+        for lock in rows(CONFIG/"frozen_inputs.tsv"):
+            if lock["figure"]==args.figure:
+                print(f"{hpc_file(lock['path'])}\t{lock['role']}\t{lock['sha256']}")
+    else:
+        requested=list(dict.fromkeys(args.figures or catalog))
+        unknown=set(requested)-catalog.keys()
+        if unknown:
+            parser.error("不支持的图号 "+" ".join(sorted(unknown)))
+        report_run(args.command,requested,catalog)
+
+if __name__=="__main__":
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f"失败 {exc}",file=sys.stderr)
+        sys.exit(1)
+
