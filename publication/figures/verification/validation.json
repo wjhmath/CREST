@@ -27,7 +27,7 @@
         "RARECELL/benchmark/envs/GiniClust3_env/ssl/openssl.cnf"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -48,7 +48,7 @@
         "RARECELL/scRareCell/paper_figures/Figure3_real/revisions/Figure3_move_a_only_v12_20261103_012647_503325/figures/retina_15_newer_run_candidate_Figure3_AB_v12_CANDIDATE.pdf"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -79,7 +79,7 @@
         "RARECELL/scRareCell/paper_figures/Figure4_pancreas/scripts/story_redesign_v5/__pycache__/redraw_20261005_225012_76459.cpython-39.pyc"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -141,7 +141,7 @@
         "RARECELL/scRareCell/paper_figures/Figure5_kidney/runs/full_GSE139107_v1/20261006_180723_76459/source_data/ID_aligned_predictions_FULL.csv.gz"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -183,7 +183,7 @@
         "RARECELL/scRareCell/paper_figures/Figure6_proteomics/figures/Marfan_Aorta/layout_v14/run_05b58639e713/render_source.py"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -279,7 +279,7 @@
         "RARECELL/scRareCell/paper_figures/Figure7_spatial/sources/XeniumPrime5K_MouseBrain_XOA300/raw/nucleus_boundaries.csv.gz"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -398,7 +398,7 @@
         "RARECELL/scRareCell/paper_figures/Figure8_clonal_fate/scripts/figure8_v22_dense.py"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -416,7 +416,7 @@
         "RARECELL/benchmark/envs/GiniClust3_env/ssl/openssl.cnf"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -437,7 +437,7 @@
         "RARECELL/scRareCell/paper_figures/Supplementary/scripts/supplementary_current/source_inputs/atlas_recall_matrix.csv"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -459,7 +459,7 @@
         "RARECELL/scRareCell/paper_figures/Supplementary/scripts/plot_SF05_ablation.py"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",
@@ -479,7 +479,7 @@
         "RARECELL/scRareCell/paper_figures/Supplementary/figures/matched_input_leiden/source_data/scores_by_seed.csv"
       ],
       "executables": [
-        "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+        "archive://data/RARECELL/rarecell_env/bin/python",
         "/usr/bin/fc-list"
       ],
       "previously_validated_output_match": "PDF page objects and streams",

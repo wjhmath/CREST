@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 from collections import defaultdict
+import os
 from pathlib import Path
 from statistics import mean
 
@@ -203,13 +204,16 @@ def compare(output, reference):
     return result
 
 def main():
-    repo = Path(__file__).resolve().parents[2]
-    project = repo.parent/"RARECELL"
-    paper = repo/"final_trace_20261207/supplied_manuscript"
+    data_root = Path(os.environ["CREST_DATA_ROOT"])
+    project = data_root / "RARECELL"
+    paper = data_root / "CREST_repository_audit/final_trace_20261207/supplied_manuscript"
+    run_root = Path(os.environ["CREST_DRAW_RUN"]).resolve()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=Path(__file__).resolve().parent)
     args=parser.parse_args()
-    out=args.out.resolve()
+    out = args.out.resolve()
+    if run_root not in out.parents:
+        parser.error("--out must be inside the current run directory")
     out.mkdir(parents=True,exist_ok=True)
     archived=project/"scRareCell/paper_figures/Supplementary/figures/matched_input_leiden/source_data/scores_by_seed.csv"
     manuscript=paper/"data/CREST_Source_Data.xlsx"

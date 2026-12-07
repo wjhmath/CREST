@@ -1,4 +1,4 @@
-"""Run the tutorial cells on the pinned HPC kernel and export notebook and standalone HTML."""
+"""Run the tutorial cells with the active Python environment and export notebook and standalone HTML."""
 import html
 import json
 import os
@@ -11,7 +11,7 @@ from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
 
 here = Path(__file__).resolve().parent
-source = here / "tutorial_01_spatial.py"
+source = here / "notebook_cells.py"
 figure_dir = here / "example_output"
 
 
@@ -43,13 +43,13 @@ def execute_cells(cells):
         spec.mkdir(parents=True)
         config = {
             "argv": [sys.executable, "-I", "-B", "-m", "ipykernel_launcher", "-f", "{connection_file}"],
-            "display_name": "CREST rarecell_env",
+            "display_name": "CREST Figure 7 tutorial",
             "language": "python",
         }
         (spec / "kernel.json").write_text(json.dumps(config), encoding="utf-8")
         manager = KernelManager(kernel_name="crest-f7", connection_file=str(tmp / "connection.json"),
                                 kernel_spec_manager=KernelSpecManager(kernel_dirs=[str(kernels)], ensure_native_kernel=False))
-        env = dict(os.environ, CREST_SPATIAL_TUTORIAL_OUTPUT=str(figure_dir),
+        env = dict(os.environ, CREST_TUTORIAL_OUTPUT=str(figure_dir),
                    IPYTHONDIR=str(tmp / "ipython"), JUPYTER_RUNTIME_DIR=str(tmp),
                    MKL_NUM_THREADS="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
         with (tmp / "kernel.log").open("w", encoding="utf-8") as log:
@@ -132,8 +132,8 @@ def add_markdown(block, nav):
 
 def render_html(cells):
     nav, sections = [], []
-    captions = iter(("全切片质心图。虚框标出下一节使用的固定视野。",
-                     "两个固定视野的质心图。两幅图均使用 100 µm 标尺。"))
+    captions = iter(("Full-section centroids with dashed outlines marking the saved windows.",
+                     "Centroids in both saved windows, with 100 µm scale bars."))
     for cell in cells:
         text = "".join(cell["source"])
         if cell["cell_type"] == "markdown":
@@ -150,7 +150,7 @@ def render_html(cells):
     styles = """
 :root { color-scheme: light; --ink:#223746; --line:#d4dce3; --blue:#1b6573; }
 *{box-sizing:border-box}
-body{margin:0;background:#f6f8fa;color:var(--ink);font:16px/1.75 system-ui,-apple-system, "PingFang SC","Noto Sans CJK SC",sans-serif}
+body{margin:0;background:#f6f8fa;color:var(--ink);font:16px/1.75 system-ui,-apple-system,sans-serif}
 .layout{display:grid;grid-template-columns:250px minmax(0,950px);max-width:1250px;margin:auto;gap:32px;padding:35px 24px 80px}
 aside{align-self:start;position:sticky;top:24px;padding:17px 12px;border-top:3px solid #1b6573}
 nav a{display:block;padding:6px 3px;color:var(--blue);text-decoration:none}
@@ -168,10 +168,10 @@ figcaption{font-size:.87rem;color:#526976;margin:6px 0 0}
 @media(max-width:850px){.layout{display:block;padding:10px} aside{position:static;padding:12px} main{padding:20px} h1{font-size:1.8rem}}
 """
     return (
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>CREST 教程 01 · 小鼠脑空间图</title><style>' + styles +
-        '</style></head><body><div class="layout"><aside><nav aria-label="教程章节">' +
+        '<title>CREST Tutorial 01 | Mouse brain spatial plots</title><style>' + styles +
+        '</style></head><body><div class="layout"><aside><nav aria-label="Tutorial sections">' +
         menu + '</nav></aside><main>' + "\n".join(sections) + '</main></div></body></html>\n'
     )
 
@@ -182,7 +182,7 @@ def main():
     notebook = {
         "cells": cells,
         "metadata": {
-            "kernelspec": {"display_name": "Python 3 (rarecell_env)", "language": "python", "name": "python3"},
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {"name": "python", "version": ".".join(map(str, sys.version_info[:3])),
                               "file_extension": ".py", "mimetype": "text/x-python"},
         },

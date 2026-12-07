@@ -1,18 +1,18 @@
 """
-data/sc_dataset.py — scRareCell 数据加载与预处理
+Load and preprocess single-cell data for scRareCell.
 
-功能:
-  - 读取 h5ad 文件
-  - 基因选择: HVG(scanpy) ∪ Gini(GiniClust3)
-  - 标准化: normalize_total → log1p → StandardScaler
-  - 数据增强: 基因掩码(mask_prob=0.3)
-  - eval_mode: 评估时关闭增强
+The dataset performs the following steps.
+  - Read h5ad files.
+  - Select the union of Scanpy highly variable genes and GiniClust3 genes.
+  - Apply normalize_total, log1p, and StandardScaler in order.
+  - Augment expression by masking genes (mask_prob=0.3).
+  - Disable augmentation in evaluation mode.
 
-来源:
-  - giniIndexCalculation: GiniClust3 gini.py 第21-27行, 零修改复制
-  - HVG选择: scanpy.pp.highly_variable_genes
-  - 标准化: scDeepCluster preprocess.py normalize()
-  - 增强策略: 仿 ConMix cifar10.py 双 transform
+Implementation sources
+  - giniIndexCalculation is copied from lines 21–27 of GiniClust3 gini.py.
+  - HVG selection uses scanpy.pp.highly_variable_genes.
+  - Normalization follows normalize() in scDeepCluster preprocess.py.
+  - The pair of augmentation transforms follows ConMix cifar10.py.
 """
 
 import numpy as np
@@ -27,7 +27,7 @@ warnings.filterwarnings('ignore')
 
 
 # ════════════════════════════════════════════════════════
-# Gini 系数计算 (来自 GiniClust3 gini.py 第21-27行, 零修改)
+# Gini coefficient calculation from lines 21–27 of GiniClust3 gini.py.
 # ════════════════════════════════════════════════════════
 
 def giniIndexCalculation(array):
@@ -47,7 +47,7 @@ def giniIndexCalculation(array):
 
 
 # ════════════════════════════════════════════════════════
-# 基因选择: HVG ∪ Gini
+# Select the union of highly variable genes and Gini-selected genes.
 # ════════════════════════════════════════════════════════
 
 def select_genes(adata, n_hvg=2000, n_gini=0):
@@ -106,7 +106,7 @@ def select_genes(adata, n_hvg=2000, n_gini=0):
 
 
 # ════════════════════════════════════════════════════════
-# 数据增强
+# Data augmentation
 # ════════════════════════════════════════════════════════
 
 def augment(x, mask_prob=0.3, noise_sigma=0.0):
@@ -162,7 +162,7 @@ class ScDataset(Dataset):
         
         self.mask_prob = mask_prob
         self.noise_sigma = noise_sigma
-        self.eval_mode = False  # 评估时关闭增强
+        self.eval_mode = False  # Evaluation mode disables augmentation.
         
         # ── Read h5ad ──
         adata = sc.read_h5ad(data_path)
@@ -206,7 +206,7 @@ class ScDataset(Dataset):
         else:
             X = np.array(adata.X, dtype=np.float32)
         
-        # StandardScaler: 每基因减均值除标准差
+        # StandardScaler centers each gene and divides by its standard deviation.
         scaler = StandardScaler()
         X = scaler.fit_transform(X).astype(np.float32)
         
@@ -275,11 +275,11 @@ class ScDataset(Dataset):
         x = self.data[idx]
         
         if self.eval_mode:
-            # 评估时不增强（确保确定性输出）
+            # Disable augmentation in evaluation mode for deterministic output.
             view1 = x
             view2 = x
         else:
-            # 两次独立增强，与 ConMix cifar10.py 的 [self.transform(img), self.transform(img)] 对应
+            # Apply two independent transforms, as in ConMix cifar10.py.
             view1 = augment(x, mask_prob=self.mask_prob, noise_sigma=self.noise_sigma)
             view2 = augment(x, mask_prob=self.mask_prob, noise_sigma=self.noise_sigma)
         

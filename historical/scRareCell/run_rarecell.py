@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-run_rarecell.py — scRareCell 主程序 (v7 完全无监督版 + MKL修复)
+Run the unsupervised scRareCell v7 pipeline with the MKL threading fix.
 
 Pipeline:
-  Phase 1: SDCLR — 自损伤对比学习 (30 epochs)
-  Phase 2: ConMix — 表征层Mixup (30 epochs)
-  Phase 3: 推断 — CL+PCA融合 + 无监督Leiden聚类 + 稀有检测
+  Phase 1 — SDCLR self-damage contrastive learning (30 epochs).
+  Phase 2 — ConMix representation-space Mixup (30 epochs).
+  Phase 3 — CL and PCA fusion, unsupervised Leiden clustering, and rare-cell detection.
 
-去掉了v6的Phase 2b(KL+软聚类)和oracle Leiden搜索。
-整个流程完全无监督，不使用任何标签。
+Version 7 omits the KL and soft clustering phase and the oracle Leiden search from v6.
+The training and inference pipeline is unsupervised.
 
-唯一修改: MKL线程死锁修复 + .copy()防止PyTorch共享内存问题
+The MKL thread settings and explicit copies address a threading deadlock and PyTorch shared-memory issues.
 """
 
 # ═══════════════════════════════════════════════════════
-# MKL 线程死锁修复 — 必须在所有 import 之前
+# Apply the MKL deadlock fix before importing numerical libraries.
 # ═══════════════════════════════════════════════════════
 import os
 os.environ["MKL_NUM_THREADS"] = "1"
@@ -70,11 +70,11 @@ parser.add_argument('--save_freq', default=30, type=int)
 
 
 # ═══════════════════════════════════════════════════════
-# Phase 3: 完全无监督推断 (原版逻辑，未改动)
+# Phase 3 — unsupervised inference
 # ═══════════════════════════════════════════════════════
 
 def extract_cl_embeddings(model, eval_loader):
-    """提取CL表征 (L2归一化)"""
+    """Extract L2-normalized contrastive embeddings."""
     model.eval()
     all_z = []
     with torch.no_grad():
@@ -88,8 +88,8 @@ def extract_cl_embeddings(model, eval_loader):
 
 def adaptive_dim_fusion(Z_cl, X_proc, log=None):
     """
-    C5多指标自适应维度选择
-    对CL和PCA分别降维，用聚类质量指标选最优维度组合
+    Choose dimensions adaptively using the C5 criteria.
+    Reduce the CL and PCA inputs separately and use clustering quality to choose their dimensions.
     """
     from sklearn.metrics import (silhouette_score, calinski_harabasz_score,
                                   davies_bouldin_score)
@@ -104,12 +104,12 @@ def adaptive_dim_fusion(Z_cl, X_proc, log=None):
             pca_d = min(pca_dim, X_proc.shape[1], N - 1)
             Z_pca_r = PCA(n_components=pca_d).fit_transform(X_proc.copy())
 
-            # L2归一化后拼接
+            # Concatenate the L2-normalized components.
             cl_l2 = Z_cl_r / (np.linalg.norm(Z_cl_r, axis=1, keepdims=True) + 1e-8)
             pca_l2 = Z_pca_r / (np.linalg.norm(Z_pca_r, axis=1, keepdims=True) + 1e-8)
             Z = np.concatenate([cl_l2, pca_l2], axis=1)
 
-            # 快速Leiden评估
+            # Evaluate the candidate with a short Leiden run.
             adata_tmp = ad.AnnData(X=Z)
             sc.pp.neighbors(adata_tmp, use_rep='X', n_neighbors=10)
             sc.tl.leiden(adata_tmp, resolution=0.5)
@@ -119,7 +119,7 @@ def adaptive_dim_fusion(Z_cl, X_proc, log=None):
                 continue
 
             try:
-                # 4个无监督指标
+                # Evaluate four unsupervised metrics.
                 centers = {}; intra = 0; cnt = 0
                 for c in set(labels):
                     mask = (labels == c)
@@ -155,7 +155,7 @@ def adaptive_dim_fusion(Z_cl, X_proc, log=None):
         if log: log.info(f"  C5 fallback: CL=30d + PCA=20d = {Z.shape[1]}d")
         return Z, 30, 20
 
-    # 排名投票
+    # Combine metric ranks.
     n = len(candidates)
     ranks = np.zeros(n)
     for mi in [3, 4, 5, 6]:
@@ -174,7 +174,7 @@ def adaptive_dim_fusion(Z_cl, X_proc, log=None):
 
 def unsupervised_leiden_t5(Z, rare_threshold=0.05, log=None):
     """
-    T5_otsu: S6多参数投票 + Otsu阈值自动切分
+    Combine the S6 parameter votes and separate the results with Otsu's threshold.
     """
     N = len(Z)
 
@@ -254,7 +254,7 @@ def unsupervised_leiden_t5(Z, rare_threshold=0.05, log=None):
 
 
 # ═══════════════════════════════════════════════════════
-# 评估函数
+# Evaluation functions
 # ═══════════════════════════════════════════════════════
 
 def purity_score(true_labels, pred_labels):
@@ -295,7 +295,7 @@ def save_checkpoint(state, filename):
 
 
 # ═══════════════════════════════════════════════════════
-# 主程序
+# Main program
 # ═══════════════════════════════════════════════════════
 
 def main():
@@ -311,7 +311,7 @@ def main():
 
     setup_seed(args.seed)
 
-    # ── 数据加载 ──
+    # Load data.
     dataset = ScDataset(args.data_path, n_hvg=args.n_hvg, n_gini=args.n_gini,
                         mask_prob=args.mask_prob)
     y_true = np.array([int(dataset.targets[i]) for i in range(len(dataset))])
@@ -325,7 +325,7 @@ def main():
     input_dim = dataset.n_genes
     log.info(f"Input dim: {input_dim}, Cells: {len(dataset)}, Classes: {dataset.n_classes}")
 
-    # ── 模型 ──
+    # Initialize the model.
     model = ScEncoder(input_dim=input_dim, z_dim=args.z_dim).cuda()
     log.info(f"Model params: {sum(p.numel() for p in model.parameters()):,}")
 
@@ -373,27 +373,27 @@ def main():
                     os.path.join(save_dir, 'phase2.pt'))
 
     # ════════════════════════════════════════════════════
-    # Phase 3: 推断
+    # Phase 3 — inference
     # ════════════════════════════════════════════════════
     log.info("=" * 50)
     log.info("Phase 3: Unsupervised inference")
     t_p3 = time.time()
 
-    # Step 3.1: 提取CL表征 (原版: 不改eval_mode)
+    # Step 3.1 — extract contrastive embeddings using the current eval_mode setting.
     Z_cl = extract_cl_embeddings(model, eval_loader)
     log.info(f"  CL embeddings: {Z_cl.shape}")
 
-    # Step 3.2: 获取预处理数据(PCA用) — .copy()断开PyTorch共享内存
+    # Step 3.2 — copy the preprocessed PCA input out of PyTorch shared memory.
     dataset.eval_mode = True
     X_proc = dataset.data.numpy().copy()
     dataset.eval_mode = False
     log.info(f"  Gene matrix: {X_proc.shape}")
 
-    # Step 3.3: C5自适应维度融合 (原版9组搜索)
+    # Step 3.3 — adaptively fuse dimensions using all nine C5 combinations.
     Z_fused, cl_dim, pca_dim = adaptive_dim_fusion(Z_cl, X_proc, log=log)
     log.info(f"  Fused: CL={cl_dim}d + PCA={pca_dim}d = {Z_fused.shape[1]}d")
 
-    # Step 3.4: T5无监督Leiden + 稀有检测 (原版15组全量)
+    # Step 3.4 — run all 15 T5 Leiden settings and detect rare cells.
     is_rare_pred, pred_labels = unsupervised_leiden_t5(
         Z_fused, rare_threshold=args.rare_threshold, log=log)
     log.info(f"  Clusters: {len(set(pred_labels.tolist()))}, "
@@ -403,7 +403,7 @@ def main():
     log.info(f"  Phase 3 time: {phase_times['phase3']:.1f}s")
 
     # ════════════════════════════════════════════════════
-    # 评估
+    # Evaluate the results.
     # ════════════════════════════════════════════════════
     log.info("=" * 50)
     log.info("Evaluation")
@@ -424,7 +424,7 @@ def main():
     log.info(f"  Purity: {pur:.4f}")
     log.info(f"  CAA:    {caa:.4f}")
 
-    # 稀有检测指标: 优先 h5ad 的 is_rare, 否则用 dataset 自动推断
+    # Prefer the h5ad is_rare column and fall back to the dataset's inferred mask.
     adata_eval = sc.read_h5ad(args.data_path)
     if 'is_rare' in adata_eval.obs.columns:
         is_rare_true = adata_eval.obs['is_rare'].values.astype(int)
@@ -480,7 +480,7 @@ def main():
             'n_true_rare': int(is_rare_true.sum()),
         })
 
-    # 簇分布
+    # Summarize cluster sizes.
     log.info("=== Cluster Distribution ===")
     for k in sorted(counts.keys()):
         flag = " <- RARE" if k in rare_clusters else ""
@@ -495,7 +495,7 @@ def main():
             for ct, cnt in types.most_common():
                 log.info(f"    {ct}: {cnt}")
 
-        # 按真实细胞类型统计检出率
+        # Summarize detection rates by reference cell type.
         if has_rare_label:
             log.info("=== Per-Type Rare Detection ===")
             type_counts = Counter(cell_types)
@@ -511,7 +511,7 @@ def main():
             results['rare_detection'] = rare_detection
 
     # ════════════════════════════════════════════════════
-    # 保存
+    # Save the results.
     # ════════════════════════════════════════════════════
     log.info("=" * 50)
     log.info("Saving outputs")
@@ -523,7 +523,7 @@ def main():
     np.save(os.path.join(save_dir, 'predictions.npy'), pred_labels)
     np.save(os.path.join(save_dir, 'is_rare_pred.npy'), is_rare_pred)
 
-    # result.csv — 兼容 benchmark eval 和 case study
+    # Write result.csv for benchmark evaluation and case studies.
     import pandas as pd
     from pathlib import Path
     data_path_obj = Path(args.data_path)

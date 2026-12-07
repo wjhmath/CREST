@@ -11,7 +11,7 @@ import pandas as pd
 from matplotlib.transforms import ScaledTranslation
 
 OUT = Path(__file__).resolve().parent
-AUDIT = OUT.parent.parent
+AUDIT = Path(os.environ["CREST_DATA_ROOT"]) / "CREST_repository_audit"
 TRACE = AUDIT / "final_trace_20261207"
 REL = Path("scRareCell/paper_figures/Supplementary/scripts/supplementary_current")
 SOURCE = Path(os.environ["CREST_FINAL_REPO"]) / "historical" / REL / "si_figures.py"

@@ -8,18 +8,18 @@ from sklearn.cluster import KMeans
 
 from utils import *
 
-# 【改动】删除: import torch.distributed as dist
-# 原因: 单卡不需要分布式通信
+# Removed torch.distributed for the single-device implementation.
+# This implementation does not use distributed communication.
 from .mask import Mask
 from collections import Counter
 import torch.nn.functional as F
 
-# 【改动】删除: gatherFeatures 函数（原版第16-21行）
-# 原因: gatherFeatures 是 DDP 多卡 all_gather，单卡不需要
+# Removed the original gatherFeatures function from lines 16–21.
+# The single-device implementation does not use DDP all-gather.
 
 
-# 【改动】函数签名去掉 local_rank, rank, world_size 参数
-# 原版: def train_prune(train_loader, model, optimizer, scheduler, epoch, log, local_rank, rank, world_size, args=None):
+# The single-device signature omits local_rank, rank, and world_size.
+# The original train_prune signature took those arguments before args.
 def train_prune(train_loader, model, optimizer, scheduler, epoch, log, args=None):
     pruneMask = Mask(model)
     prunePercent = args.prune_percent
@@ -59,35 +59,35 @@ def train_prune(train_loader, model, optimizer, scheduler, epoch, log, args=None
         # calculate the grad for non-pruned network
         with torch.no_grad():
             # branch with pruned network
-            # 【改动】model.module.set_prune_flag → model.set_prune_flag
+            # Access the single-device model directly.
             model.set_prune_flag(True)
             features_2 = model(inputs_2)
-            # 【改动】gatherFeatures(features_2, rank, world_size).detach() → features_2.detach()
+            # Detach local features without a DDP gather.
             features_2_noGrad = features_2.detach()
 
-        # 【改动】model.module.set_prune_flag → model.set_prune_flag
+        # Access the single-device model directly.
         model.set_prune_flag(False)
         features_1 = model(inputs_1)
 
-        # 【改动】删除: features_1 = gatherFeatures(features_1, rank, world_size)
+        # The DDP implementation gathered features_1 across devices here.
 
         loss = nt_xent(features_1, features2=features_2_noGrad, t=args.temperature)
-        # 【改动】删除: loss = loss * world_size
+        # The DDP implementation multiplied the loss by the device count here.
         loss.backward()
 
-        # 【改动】去掉 / world_size
-        # 原版: loss_val = float(loss.detach().cpu() / world_size)
+        # Use the loss directly on this device.
+        # The DDP implementation divided the reported loss by world_size.
         loss_val = float(loss.detach().cpu())
 
         # calculate the grad for pruned network
         features_1_no_grad = features_1.detach()
-        # 【改动】model.module.set_prune_flag → model.set_prune_flag
+        # Access the single-device model directly.
         model.set_prune_flag(True)
         features_2 = model(inputs_2)
-        # 【改动】删除: features_2 = gatherFeatures(features_2, rank, world_size)
+        # The DDP implementation gathered features_2 across devices here.
 
         loss = nt_xent(features_1_no_grad, features2=features_2, t=args.temperature)
-        # 【改动】删除: loss = loss * world_size
+        # The DDP implementation multiplied the loss by the device count here.
         loss.backward()
 
         optimizer.step()
@@ -109,8 +109,8 @@ def train_prune(train_loader, model, optimizer, scheduler, epoch, log, args=None
 
     return losses.avg
 
-# 【改动】函数签名去掉 local_rank, rank, world_size 参数
-# 原版: def train_noprune(train_loader, model, optimizer, scheduler, epoch, log, local_rank, rank, world_size, args=None):
+# The single-device signature omits local_rank, rank, and world_size.
+# The original train_noprune signature took those arguments before args.
 def train_noprune(train_loader, model, optimizer, scheduler, epoch, log, args=None):
     losses = AverageMeter()
     losses.reset()
@@ -133,32 +133,32 @@ def train_noprune(train_loader, model, optimizer, scheduler, epoch, log, args=No
 
         model.train()
         optimizer.zero_grad()
-        # 【改动】model.module.set_prune_flag → model.set_prune_flag
+        # Access the single-device model directly.
         model.set_prune_flag(False)
 
         # calculate the grad for non-pruned network
         with torch.no_grad():
             features_2 = model(inputs_2)
-            # 【改动】gatherFeatures(...).detach() → features_2.detach()
+            # Detach local features without a DDP gather.
             features_2_noGrad = features_2.detach()
 
         features_1 = model(inputs_1)
 
-        # 【改动】删除: features_1 = gatherFeatures(features_1, rank, world_size)
+        # The DDP implementation gathered features_1 across devices here.
 
         loss = nt_xent(features_1, features2=features_2_noGrad, t=args.temperature)
-        # 【改动】删除: loss = loss * world_size
+        # The DDP implementation multiplied the loss by the device count here.
         loss.backward()
 
-        # 【改动】去掉 / world_size
+        # Report the loss without dividing by the number of devices.
         loss_val = float(loss.detach().cpu())
 
         features_1_no_grad = features_1.detach()
         features_2 = model(inputs_2)
-        # 【改动】删除: features_2 = gatherFeatures(features_2, rank, world_size)
+        # The DDP implementation gathered features_2 across devices here.
 
         loss = nt_xent(features_1_no_grad, features2=features_2, t=args.temperature)
-        # 【改动】删除: loss = loss * world_size
+        # The DDP implementation multiplied the loss by the device count here.
         loss.backward()
 
         optimizer.step()

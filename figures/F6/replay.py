@@ -8,10 +8,12 @@ import sys
 
 from matplotlib.figure import Figure
 
-ROOT = Path("/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure6_proteomics")
+ROOT = historical_data_root / "RARECELL/scRareCell/paper_figures/Figure6_proteomics"
 SOURCE = ROOT / "figures/Marfan_Aorta/layout_v14/run_05b58639e713/render_source.py"
 LOCK = "32425adea6fd6dbff7e15ef03c2449b0e83b39a41089e5eee65ab61f4b1ecd20"
 out = Path(sys.argv[1]).resolve()
+if Path(os.environ["CREST_DRAW_RUN"]).resolve() not in out.parents:
+    raise ValueError("Output must be inside the current run directory")
 out.mkdir()
 spec = importlib.util.spec_from_file_location("figure6_historical_v14", SOURCE)
 module = importlib.util.module_from_spec(spec)

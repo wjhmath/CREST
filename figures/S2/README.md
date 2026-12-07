@@ -1,7 +1,14 @@
-# 补图 S2 · 七页稀有群体召回图谱
+# Supplementary Figure S2 — Seven-page rare-population recall atlas
 
-`reproduced.pdf` 用历史图谱代码重画 7 页。用随稿工作表逐一对应 347 个稀有参考群体和 11 种方法。逐格与冻结矩阵对照 3,817 个位置，包含 2,917 个有效值和 900 个原有缺失项，数值与缺失都一致。终稿中 T0166 的展示标签为 UUO kidney 的 Macrophage。各页绘图来自这些既有矩阵，纸面 PDF 只用于核对及定位标签。
+`reproduced.pdf` redraws seven pages with the historical atlas layout. It matches 347 rare reference populations to 11 methods using the manuscript worksheet. All 3,817 frozen matrix positions match, including 2,917 numerical values and 900 existing missing entries. In the final manuscript, T0166 is labeled Macrophage in UUO kidney. Saved matrices drive the redraws and the manuscript PDF provides the reference for visual checks and label placement.
 
-`stage03_numeric.json` 保存行数、缺失和历史标签修正。`comparison.json` 保存各页页尺寸、文字词频、矢量对象和像素比较。可用字体及当前绘图后端影响文本栅格，论文原件指纹另行保留。
+`stage03_numeric.json` records the row count, missing entries, and historical label correction. `comparison.json` records each page's dimensions, text frequencies, vector objects, and pixel comparisons. Font availability and rendering backend can affect text rasterization. The original manuscript fingerprint is recorded separately.
 
-在仓库根目录执行 `./crest verify S2` 可输出到新的超算目录。冻结读取路径与 SHA-256 见 [输入清单](../../config/frozen_inputs.tsv)。第三步证明与图件保存在 `/home/liyang/BioJiaheWang/CREST_repository_audit/step03_figure_reproduction_20261208/S2`。
+## Verify this figure
+
+Configure the data and runtime as described in the [main README](../../README.md),
+then run `./crest verify S2` from the repository root. See the
+[frozen input manifest](../../config/frozen_inputs.tsv) for the file fingerprints and
+[the accepted PDF](../../publication/figures/S2.pdf) for the archived redraw.
+The detailed figure evidence is included in the
+[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).

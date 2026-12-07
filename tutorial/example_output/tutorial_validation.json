@@ -5,15 +5,15 @@
   "stored_clusters": 29,
   "files": {
     "cells": {
-      "file": "/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure7_spatial/figures/XeniumPrime5K_MouseBrain_XOA300/spatial_story_v13/run_3b18efbf15b6/ALL_CELL_DISPLAY.csv.gz",
+      "file": "ALL_CELL_DISPLAY.csv.gz",
       "sha256": "1d30b0bc06c49af03f09e2cdbedc301607f5f599150b58a67599fe13c7ceafd0"
     },
     "reference": {
-      "file": "/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure7_spatial/analysis/XeniumPrime5K_MouseBrain_XOA300/allen_reference_v9/ALLEN_COMPUTATIONAL_REFERENCE.csv.gz",
+      "file": "ALLEN_COMPUTATIONAL_REFERENCE.csv.gz",
       "sha256": "8a7a0a444955e51bbd624eb5932c8ff1d3d5cba5e30c0799ead37b6c91651de8"
     },
     "roi": {
-      "file": "/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure7_spatial/figures/XeniumPrime5K_MouseBrain_XOA300/spatial_story_v13/run_3b18efbf15b6/ROI_GEOMETRY.json",
+      "file": "ROI_GEOMETRY.json",
       "sha256": "db39c97ad8a8dd4216eb5c4ea7ae4c8ed180896e6f6d3b5d0ddab2b3574f269e"
     }
   },

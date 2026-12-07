@@ -1,18 +1,21 @@
-# 图 8 · 黑色素瘤克隆回收
+# Figure 8 — Melanoma clone recovery
 
-从已保存的输入重走 v22 的读取、校验和作图函数。经历史对照确认，采用 `scripts/figure8_v22_dense.py`，其 SHA-256 为 `daae8166e4466d4d98bb2f2a139668bea84d0c832b69ea0309393e97f5d1d56c`。加载前将 15 份直接输入与历史 `INPUT_SHA256.json` 比较。v18/v19 提供固定坐标、标记基因与效应，v20 提供原克隆顺序，v21 存有基线和终点程序分数。扩大显示的标记基因由现存表达矩阵读取。
+The replay executes the v22 input checks and rendering functions using saved inputs. The verified source `scripts/figure8_v22_dense.py` has SHA-256 `daae8166e4466d4d98bb2f2a139668bea84d0c832b69ea0309393e97f5d1d56c`. The workflow verifies 15 inputs against the historical `INPUT_SHA256.json` before loading them. Versions v18/v19 supply the frozen coordinates, markers, and effects, v20 supplies the clone order, and v21 supplies the saved baseline and endpoint program scores. The enlarged views of marker genes read the existing expression matrix.
 
-| 面板 | 本次生成与核对 |
+| Panel | Replay and check |
 |---|---|
-| a | 7,226 个基线细胞的既有坐标及固定簇号。C11、C12、C13 为 355、188、181 个细胞。 |
-| b、c | 6 个程序 × 16 簇以及 18 基因 × 16 簇。检出率和表达颜色均按 v22 原规则。 |
-| d | 固定 816 个克隆顺序，四组 575、153、60、28 个。状态、程序、RNA 和 4,896 个治疗回收标记共享这一顺序。 |
-| e、f | 21 个保存的回收效应及区间，108 个基线、终点和差值比较。终点仅含对应治疗下实测回收的克隆。 |
+| a | Saved coordinates and frozen clusters for 7,226 baseline cells. C11, C12, and C13 contain 355, 188, and 181 cells, respectively. |
+| b, c | Six programs across 16 clusters and 18 genes across 16 clusters. Detection and expression colors follow the v22 rules. |
+| d | Frozen order of 816 clones in four groups of 575, 153, 60, and 28. State, program, RNA, and 4,896 treatment recovery marks use the same order. |
+| e, f | 21 saved recovery effects with intervals and 108 comparisons of baseline, endpoint, and differences. Endpoint values use clones with measured recovery under the corresponding treatment. |
 
-将 v22 的四个图面术语改成正式稿件采用的美式拼写，并按终稿定位 d 的纵向 Program z 标签。[F8.pdf](../../../step03_figure_reproduction_20261208/F8/F8.pdf) 与终稿在 MuPDF 144、288 dpi 和 Poppler 144 dpi 三项整页比较均逐像素相同，17/17 个栅格对象指纹相同。独立生成的 PDF 文件指纹和正式稿件指纹见 [qa.json](../../../step03_figure_reproduction_20261208/F8/qa.json)。
+Four labels use the American spellings in the final manuscript. The vertical “Program z” label in panel d follows the manuscript position. The reproduced and manuscript PDFs are pixel-identical at MuPDF 144 dpi and 288 dpi and at Poppler 144 dpi. All 17 raster-object fingerprints agree. The independently rendered PDF and manuscript fingerprints are recorded in `qa.json`.
 
-## 再执行
+## Verify this figure
 
-命令在审计根目录建立新运行目录并打印 PDF 路径。
-
-在仓库根目录执行 `./crest verify F8` 可输出到新的超算目录。冻结读取路径与 SHA-256 见 [输入清单](../../config/frozen_inputs.tsv)。第三步证明与图件保存在 `/home/liyang/BioJiaheWang/CREST_repository_audit/step03_figure_reproduction_20261208/F8`。
+Configure the data and runtime as described in the [main README](../../README.md),
+then run `./crest verify F8` from the repository root. See the
+[frozen input manifest](../../config/frozen_inputs.tsv) for the file fingerprints and
+[the accepted PDF](../../publication/figures/F8.pdf) for the archived redraw.
+The detailed figure evidence is included in the
+[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).

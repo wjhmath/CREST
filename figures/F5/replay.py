@@ -1,4 +1,5 @@
 """Rebuild terminal Figure 5 from the historical read-only renderer and frozen sources."""
+import os
 from pathlib import Path
 import runpy
 import hashlib
@@ -9,7 +10,7 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.text import Text
 
-ROOT = Path("/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure5_kidney")
+ROOT = historical_data_root / "RARECELL/scRareCell/paper_figures/Figure5_kidney"
 RENDERER = ROOT / "drafts/Figure5_SAFE_F_BIG_v7/20261030_202127_49350/render_figure5_f_bigger.py"
 GENES = (
     "Hsp90aa1", "Ubb", "Jun", "Hspa1a", "Hspa8", "Hsp90ab1",
@@ -54,18 +55,21 @@ audit = RENDERER.parent / "audit"
 for manifest in ("INPUT_SHA256.json", "READER_SHA256.json"):
     members = json.loads((audit / manifest).read_text())
     for path, sha in members.items():
-        if digest(path) != sha:
+        if digest(frozen_input_path(path)) != sha:
             raise ValueError(f"Frozen input changed: {path}")
 v4 = ROOT / "drafts/Figure5_BEAUTIFIED_v4/20261030_014301_54493"
-if Path((v4.parent / "LAST_RUN.txt").read_text().strip()).resolve() != v4.resolve():
+recorded_v4 = frozen_input_path((v4.parent / "LAST_RUN.txt").read_text().strip())
+if recorded_v4.resolve() != frozen_input_path(v4).resolve():
     raise ValueError("Expected the original beautified v4 run")
-v3 = Path((ROOT / "drafts/Figure5_VECTOR_REBUILD/LAST_RUN.txt").read_text().strip()) / "render_figure5_vector.py"
+v3 = frozen_input_path((ROOT / "drafts/Figure5_VECTOR_REBUILD/LAST_RUN.txt").read_text().strip()) / "render_figure5_vector.py"
 if digest(v3) != json.loads((v4 / "audit/BASE.json").read_text())["sha256"]:
     raise ValueError("Vector renderer hash does not match the v4 record")
 if digest(v4 / "source_data/panel_b_display_coordinates.csv.gz") != "c327e9f5bb678ca33a09a52dab453873baa63a26140008549e87ae697c7a5b3b":
     raise ValueError("Frozen panel B coordinates changed")
 
 out = Path(sys.argv[1]).resolve()
+if Path(os.environ["CREST_DRAW_RUN"]).resolve() not in out.parents:
+    raise ValueError("Output must be inside the current run directory")
 out.mkdir()
 for name in ("audit", "figures", "source_data"):
     (out / name).mkdir()

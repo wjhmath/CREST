@@ -17,7 +17,7 @@ import openpyxl
 import pandas as pd
 
 OUT = Path(__file__).resolve().parent
-AUDIT = OUT.parent.parent
+AUDIT = Path(os.environ["CREST_DATA_ROOT"]) / "CREST_repository_audit"
 PROJECT = AUDIT.parent/"RARECELL"
 TRACE = AUDIT/"final_trace_20261207"
 RELEASE = TRACE/"supplied_manuscript"

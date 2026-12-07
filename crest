@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-base="$(cd -- "$repo/../.." && pwd -P)"
-source "$base/miniconda3/etc/profile.d/conda.sh"
-conda activate "$base/RARECELL/rarecell_env"
-exec "$base/RARECELL/rarecell_env/bin/python" -I -B "$repo/crest.py" "$@"
-
+if [[ -n "${CREST_ENV_PREFIX:-}" ]]; then
+    python="$CREST_ENV_PREFIX/bin/python"
+else
+    python="$(command -v python3)"
+fi
+exec "$python" -I -B "$repo/crest.py" "$@"

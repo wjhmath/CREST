@@ -1,23 +1,51 @@
-# CREST 小鼠脑 Xenium 实操教程
+# CREST Tutorial 01 | Locate rare-cell clusters in tissue
 
-以论文图 7 为例，学习怎样读取已保存的 CREST 分区，按细胞编号连接坐标与 Allen 计算参考，画全切片与固定视野，并核对论文中的关键数字。示例沿用种子 42 的冻结结果。
+Use the frozen Figure 7 Xenium mouse brain result to align saved CREST clusters
+with spatial coordinates and Allen reference annotations. The walkthrough
+covers 62,455 cells and shows two rare-cell clusters over the full tissue
+section and inside saved 600 µm windows.
 
-| 文件 | 用途 |
-|---|---|
-| [Tutorial_01_spatial.html](Tutorial_01_spatial.html) | 网页教程。按节展示说明、可复制的代码、实际运行输出和两张空间图，图片已嵌入。 |
-| [Tutorial_01_spatial.ipynb](Tutorial_01_spatial.ipynb) | 带已执行输出的 Notebook。交互运行时请选择已有 `rarecell_env` 对应的 Python 内核。 |
-| [tutorial_01_spatial.py](tutorial_01_spatial.py) | 可在超算终端直接复跑的同一示例。 |
-| [verification.json](verification.json) | 终端、Notebook 和论文图 7 的验收记录。 |
+| Start here | What it contains |
+| --- | --- |
+| [Executed notebook](Tutorial_01_spatial.ipynb) | Six steps with code, counts and two spatial plots |
+| [Standalone HTML](Tutorial_01_spatial.html) | The same walkthrough with embedded outputs |
+| [Example outputs](example_output/) | Two plots, two count tables and the validation record |
+| [Accepted Figure 7 PDF](../publication/figures/F7.pdf) | The complete experimental figure |
 
-## 从超算终端复跑
+## Run the tutorial
+
+Activate a Python environment with NumPy, pandas and Matplotlib. See the
+[verified environment](../config/environment.json) for versions and fonts. For
+Jupyter, choose a kernel using the same environment. Use the restored data
+directory that contains the relative paths in the
+[frozen-input manifest](../config/frozen_inputs.tsv).
+
+From the repository root, pass the input and output locations explicitly:
 
 ```bash
-cd /home/liyang/BioJiaheWang/CREST_repository_audit/CREST_tutorial_20261208
-/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python -I -B tutorial_01_spatial.py
+python tutorial/tutorial_01_spatial.py \
+  --data-root /path/to/restored/frozen-data \
+  --output /path/to/tutorial-output
 ```
 
-脚本校验三个冻结文件的 SHA-256，然后在超算审计目录中新建 `crest_tutorial_f7_*`。预期输出和计数见 `example_output/`。其中 C25 的全切片分区数为 468，C27 为 153；两个 600 µm 视野内分别有 125 和 141 个目标簇细胞。
+For the notebook, set `CREST_DATA_ROOT` and `CREST_TUTORIAL_OUTPUT` before
+starting Jupyter. Launch Jupyter from the repository root or from `tutorial/`.
 
-教程中的点表示细胞质心。要核对包括真实细胞和核轮廓在内的论文图 7 全部八个面板，请在 [最终仓库](../CREST_final_code_20261208/README.md) 的目录中运行 `./crest verify F7`。本教程验证使用最终提交 `42250158720e` 和论文 11 月 28 日稿件。
+## Follow the code
 
-操作顺序参考 [GraphST 实操教程](https://deepst-tutorials.readthedocs.io/en/latest/Tutorial%202_scRNA%20and%20ST%20data%20integration.html#Visualization-of-single-cell-data-distribution-in-ST-tissue)。教程样图使用 CREST 的 Xenium 数据和冻结结果。
+- [inputs.py](crest_spatial/inputs.py) verifies and loads the frozen files.
+- [analysis.py](crest_spatial/analysis.py) aligns cell identifiers and checks
+  the cluster and window counts.
+- [plots.py](crest_spatial/plots.py) draws the full section and the window views.
+- [results.py](crest_spatial/results.py) writes the count tables and the
+  validation record.
+
+Expect 468 C25 and 153 C27 cells in the full tissue section and 125 and 141
+target cells in their respective windows. Check `tutorial_validation.json`
+for the input checksums and verified counts. For the full eight-panel
+manuscript redraw, follow the [repository replay instructions](../README.md)
+and run `./crest verify F7`.
+
+To regenerate the executed notebook and standalone HTML, run
+`CREST_DATA_ROOT=/path/to/restored/frozen-data python tutorial/build_tutorial.py`
+in an environment with Jupyter Client and IPython Kernel.

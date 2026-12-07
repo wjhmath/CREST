@@ -1,7 +1,14 @@
-# 图 6 · 主动脉单细胞蛋白组
+# Figure 6 — Aorta single-cell proteomics
 
-`reproduced.pdf` 由原 v14 绘图代码独立重绘六个面板。对应 v13 的 manifest 经 SHA-256 验证，原绘图程序核对每个结算文件后读取冻结坐标、21 个簇的标志物统计、热图、观察到的蛋白值及已完成的配对效应。图中保留 232 个热图细胞位置和 54 条符合显示条件的批次效应。报告核对 398 处文字，越界 0 处。
+`reproduced.pdf` independently redraws six panels using the original v14 plotting code. The workflow checks the v13 manifest and its file hashes before loading frozen coordinates, marker statistics for 21 clusters, heatmaps, observed protein values, and saved paired effects. The figure retains 232 heatmap cell positions and 54 batch effects that meet the display criteria. The report checks 398 text elements and records zero beyond the expected bounds.
 
-使用原始 600 dpi 和 Liberation Sans。Matplotlib 使用冻结原 PDF 的创建时间和 Asia/Shanghai 时区导出。新生成 PDF 与终稿逐字节相同，SHA-256 为 `c08282571893a1b8d0c9041e98eb86748c53bb1177ab26217b6aed8b5422418e`。页尺寸、内容流和图像摘要均相同。144 dpi 下 984,244 个像素完全一致。`verification.json` 记录文件和图面核对。
+The renderer uses the original 600 dpi setting and Liberation Sans. Matplotlib exports with the saved PDF creation time and Asia/Shanghai time zone. The output is byte-identical to the final PDF, with SHA-256 `c08282571893a1b8d0c9041e98eb86748c53bb1177ab26217b6aed8b5422418e`. Page dimensions, content streams, and image digests agree. All 984,244 pixels compared at 144 dpi match. `verification.json` records the file and image checks.
 
-在仓库根目录执行 `./crest verify F6` 可输出到新的超算目录。冻结读取路径与 SHA-256 见 [输入清单](../../config/frozen_inputs.tsv)。第三步证明与图件保存在 `/home/liyang/BioJiaheWang/CREST_repository_audit/step03_figure_reproduction_20261208/F6`。
+## Verify this figure
+
+Configure the data and runtime as described in the [main README](../../README.md),
+then run `./crest verify F6` from the repository root. See the
+[frozen input manifest](../../config/frozen_inputs.tsv) for the file fingerprints and
+[the accepted PDF](../../publication/figures/F6.pdf) for the archived redraw.
+The detailed figure evidence is included in the
+[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).

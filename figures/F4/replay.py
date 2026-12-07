@@ -1,12 +1,13 @@
 """Rebuild the GSE84133 terminal plot with its published editorial labels."""
 import importlib.util
+import os
 from pathlib import Path
 import sys
 
 from matplotlib.figure import Figure
 from matplotlib.text import Text
 
-ROOT = Path("/home/liyang/BioJiaheWang/RARECELL/scRareCell/paper_figures/Figure4_pancreas")
+ROOT = historical_data_root / "RARECELL/scRareCell/paper_figures/Figure4_pancreas"
 DRAW = ROOT / "scripts/story_compact_v84_clean/render_20261006_002525_76459.py"
 BASE_DRAW = ROOT / "scripts/story_redesign_v5/redraw_20261005_225012_76459.py"
 BASE = ROOT / "runs/reference_style_v3/20261005_212641_76459"
@@ -36,6 +37,8 @@ def terminal_save(fig, path, *args, **kwargs):
     return original_save(fig, path, *args, **kwargs)
 
 out = Path(sys.argv[1]).resolve()
+if Path(os.environ["CREST_DRAW_RUN"]).resolve() not in out.parents:
+    raise ValueError("Output must be inside the current run directory")
 if out.exists():
     raise FileExistsError(out)
 module.short_pathway = terminal_short_name

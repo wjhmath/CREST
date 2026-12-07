@@ -1,9 +1,14 @@
-# S4 · 相同融合嵌入下的 Leiden 分辨率
+# Supplementary Figure S4 — Leiden resolution on a shared fusion embedding
 
-`S4.pdf` 与 `S4.svg` 由原工作目录的 270 条冻结评分重绘。程序以数据集、重复、方法和分辨率对齐随稿工作簿，先在各数据集内平均三次重复，再对十个数据集等权平均。a–g 展示 F1、Precision、MCC、FP、NMI、ARI、Recall。d 以千个细胞为单位，仅画总体曲线。h 取逐数据集检测 F1 最高的单分辨率。
+`S4.pdf` and `S4.svg` redraw the eight panels from 270 frozen scores. The program aligns the saved and manuscript workbook records by dataset, replicate, method, and resolution. It averages three replicates within each dataset before averaging the ten datasets equally. Panels a–g show F1, Precision, MCC, FP, NMI, ARI, and Recall. Panel d uses thousands of cells and shows the overall curve. Panel h selects the single resolution that maximizes detection F1 for each dataset.
 
-`geometry.json` 核对 7 条总体曲线、60 条数据集曲线、7 条共识基线和 10 个最佳分辨率点，共 **84 个对象**。最大坐标差小于 **0.00012 PDF 点**。全页对照另附两种 PDF 引擎的像素差。旧两面板及六面板代码用于追溯；此目录的 `rebuild.py` 是可执行的八面板重绘入口。数据依据 (冻结 CSV) 和排版依据 (正式 PDF) 均由复跑脚本指明。
+`geometry.json` checks 84 objects, comprising seven overall curves, 60 dataset curves, seven consensus baselines, and ten best-resolution points. The maximum coordinate difference is less than 0.00012 PDF points. A separate full-page comparison records pixel differences with two PDF engines. The two-panel and six-panel scripts document earlier layouts. `rebuild.py` is the eight-panel entry and identifies the frozen CSV and manuscript PDF used for data and layout.
 
-从上一级保留的入口选择 `S4` 可在新的超算目录重绘，图片、评分和原稿均保留原位置。
+## Verify this figure
 
-在仓库根目录执行 `./crest verify S4` 可输出到新的超算目录。冻结读取路径与 SHA-256 见 [输入清单](../../config/frozen_inputs.tsv)。第三步证明与图件保存在 `/home/liyang/BioJiaheWang/CREST_repository_audit/step03_figure_reproduction_20261208/S4`。
+Configure the data and runtime as described in the [main README](../../README.md),
+then run `./crest verify S4` from the repository root. See the
+[frozen input manifest](../../config/frozen_inputs.tsv) for the file fingerprints and
+[the accepted PDF](../../publication/figures/S4.pdf) for the archived redraw.
+The detailed figure evidence is included in the
+[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).

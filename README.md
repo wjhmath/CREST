@@ -1,51 +1,96 @@
-# CREST 实验图复跑仓库
+# CREST experimental figure reproduction
 
-本仓库从超算现存的冻结结果复跑图 2–8 和补图 S1–S4，共 11 张图、17 个图页。图件依据 2026 年 11 月 28 日稿件。原预测、分区、坐标、评分和工作簿均保存在超算原路径。入口只调用绘图代码和图面核验，生成的文件写入超算上新的 `crest_final_run_*`。
+CREST identifies rare cell populations. This repository reproduces Figures 2–8 and Supplementary Figures S1–S4 from the November 28, 2026 manuscript. The workflow redraws **11 figures across 17 pages** from frozen predictions, partitions, coordinates, statistics, and workbooks.
 
-## 快速开始
+## Start here
 
-在超算登录终端，从本仓库根目录执行。
+| Resource | Use it to |
+|---|---|
+| [Figure 7 spatial tutorial](tutorial/README.md) | Learn how to join frozen Xenium coordinates, annotations, and predictions, then draw and check a spatial figure. |
+| [Accepted figure PDFs](publication/figures/README.md) | Browse the 11 archived PDFs and their comparison records. |
+| [Verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08) | Download the frozen inputs, archive checksum, and restore receipt with repository access. |
+
+![Figure 7 whole-section tutorial preview](tutorial/example_output/f7_whole_section.png)
+
+## Reproduce one figure
+
+Use the compatible Linux runtime described below and point the launcher at the available copy of the frozen inputs. The values in this example are placeholders for directories on your server. The data root is the directory against which paths in [the frozen input manifest](config/frozen_inputs.tsv) resolve.
+
+```bash
+export CREST_DATA_ROOT="/path/to/frozen-inputs"
+export CREST_ENV_PREFIX="/path/to/python-environment"
+export CREST_OUTPUT_ROOT="/path/to/replay-output"
+
+./crest show F7
+./crest check F7
+./crest verify F7
+```
+
+A successful verification writes the Figure 7 PDF, a run log, the file-access trace, and a `validation.json` receipt to a new `crest_run_*` directory. The receipt reports `PASS` and records which locked files the renderer opened. The Figure 7 tutorial works through a smaller example using the same frozen results.
+
+## Reproduce all experimental figures
 
 ```bash
 ./crest list
-./crest show F3
 ./crest check
 ./crest verify
 ```
 
-| 命令 | 行为 |
+| Command | Purpose |
 |---|---|
-| `./crest list` | 列出 11 张实验图和入口。 |
-| `./crest show F3` | 查看图号对应的脚本、论文文件、冻结结果路径和 SHA-256。 |
-| `./crest env` | 打印该入口实际加载的库、字体及系统工具版本。 |
-| `./crest check [图号…]` | 核验代码清单、环境和已锁定的冻结文件。 |
-| `./crest draw [图号…]` | 从冻结结果重绘。省略图号时画全部 11 张。 |
-| `./crest verify [图号…]` | 在新目录重绘，核对实际读取路径、冻结结果指纹和已逐页对照论文的 PDF。 |
- 
-例如 `./crest verify F2 S4` 仅复跑图 2 和 S4。每次运行生成独立的 `validation.json`、逐图日志和文件访问轨迹。整套验证将新输出与第三步已经过两种 PDF 引擎逐页核验的重绘件对照。同一页的 PDF 对象和图形流一致即通过，存在结构差异时再比较实际像素。原稿 PDF 的指纹独立核验。图 3 的独立重绘版也纳入验证。
+| `./crest list` | List all 11 experimental figures and their entry points. |
+| `./crest show F3` | Show the script, figure references, input paths, and SHA-256 for Figure 3. |
+| `./crest env` | Report the active libraries, fonts, and system tools. |
+| `./crest check [FIGURE ...]` | Verify the repository manifest, the environment, and the selected frozen inputs. |
+| `./crest draw [FIGURE ...]` | Redraw the selected figures from existing results. Omitting figure identifiers selects all 11. |
+| `./crest verify [FIGURE ...]` | Redraw, check the recorded file reads and frozen fingerprints, and compare the PDFs with the accepted redraws. |
 
-## 运行环境
+For example, `./crest verify F2 S4` redraws Figure 2 and Supplementary Figure S4. Verification first compares PDF page objects and graphics streams. It compares rendered pixels when those PDF structures differ. The manuscript PDF fingerprints are checked separately, and Figure 3 includes a verified independent redraw of panel b.
 
-入口从同级超算项目调用既有 Miniconda，激活 `/home/liyang/BioJiaheWang/RARECELL/rarecell_env` 并用该环境的 Python 运行。当前环境为 Python 3.9.23、Matplotlib 3.9.4、NumPy 1.24.4、pandas 2.3.1、SciPy 1.13.1、openpyxl 3.1.5、PyMuPDF 1.24.14、Pillow 11.3.0。绘图使用 Agg，数值库限制单线程。Liberation Sans、DejaVu Sans、Poppler 和 strace 的实际路径、版本及字体指纹在 [运行环境清单](config/environment.json)。图 6 的入口另设置原稿导出时区 Asia/Shanghai。
+### Use the verified bundle
 
-环境记录来自解释器实际加载的模块。已有 Conda 环境、字体以及 HPC 原路径足以执行本仓库。
+On the server, download the archive and matching `.sha256` file from [the private Release](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08). Run the following in the download directory before extracting the archive.
 
-## 图件和冻结结果
+```bash
+sha256sum -c CREST_experimental_reproduction_20261208.tar.gz.sha256
+```
 
-[逐图入口和终稿页码](config/experimental_figures.tsv) 给出每张图的脚本及论文页码。[冻结读取清单](config/frozen_inputs.tsv) 锁定每个运行依赖的路径和 SHA-256，路径起点为 `/home/liyang/BioJiaheWang/`。[历史结果索引](config/upstream_results.tsv) 接回上游预测、坐标和统计来源。每张图的具体说明如下。
+The published bundle contains the verified Git snapshot, 307 locked frozen files, and figure comparison records. Its `payload/` directory preserves paths relative to the data root. The archive's `README.md` and `restore_verify.sh` document the previously validated restore on the original, already configured Linux environment. The restore receipt records all 11 figures and zero reads from the original experiment data. Set `CREST_DATA_ROOT` to the extracted `payload/` while using the compatible installed runtime. The repository includes a read-only path adapter for immutable renderer snapshots that expect the original archive layout. Compile it on Linux and load it only for the renderer:
 
-| 图件 | 冻结结果与绘图范围 |
+```bash
+archive_root="/path/to/extracted/CREST_experimental_reproduction_20261208"
+export CREST_DATA_ROOT="$archive_root/payload"
+mkdir -p "$CREST_OUTPUT_ROOT"
+export CREST_RELOCATION_LIBRARY="$CREST_OUTPUT_ROOT/crest-relocate.so"
+cc -O2 -shared -fPIC -o "$CREST_RELOCATION_LIBRARY" support/relocate.c -ldl
+export CREST_LEGACY_DATA_ROOT="$(sed -n 's/^static const char source\[\] = "\([^"]*\)";$/\1/p' "$archive_root/support/relocate.c")"
+./crest verify
+```
+
+The original preprocessing snapshots and historical checks are indexed in the [archived Git snapshot](https://github.com/wjhmath/CREST/tree/reproduction-2026-12-08). The current figure entry points and method sources live in this checkout.
+
+## Runtime requirements
+
+The verified runtime used Python 3.9.23, Matplotlib 3.9.4, NumPy 1.24.4, pandas 2.3.1, SciPy 1.13.1, openpyxl 3.1.5, PyMuPDF 1.24.14, and Pillow 11.3.0. The launcher uses the Python environment identified by `CREST_ENV_PREFIX` or the active Python environment. Run `./crest env` to inspect the dependencies actually loaded.
+
+Rendering uses the Agg backend and single-threaded numerical libraries. Verification requires Git, Poppler and `strace`, along with Liberation Sans and DejaVu Sans matching the recorded font fingerprints. The checked package, tool, and font details are in the [environment manifest](config/environment.json). The Figure 6 export uses the manuscript's recorded Asia/Shanghai time zone.
+
+## Figure and input index
+
+The [figure catalog](config/experimental_figures.tsv) gives the replay entry and manuscript pages. The [frozen input manifest](config/frozen_inputs.tsv) records the relative paths and SHA-256 of files read during replay. The [upstream result index](config/upstream_results.tsv) traces predictions, coordinates, and statistics to their saved outputs.
+
+| Figure | Frozen inputs and replay scope |
 |---|---|
-| [F2](figures/F2/README.md) | MAIN6 历史预测经核验后的终稿工作簿，含 2b 对两次空预测的六个零分。 |
-| [F3](figures/F3/README.md) | FINAL20 指标、冻结视网膜 UMAP 和逐细胞判定。主交付使用与论文对照过的历史 3b 图层，独立版按保存坐标和判定绘制 3b。 |
-| [F4](figures/F4/README.md) | 胰腺 v3 冻结坐标及表达矩阵、v4 β 细胞评分和通路表。 |
-| [F5](figures/F5/README.md) | 肾损伤、外部 RNA 及 Xenium v7 输入清单，使用保存的 t-SNE 坐标、校准和邻域表。 |
-| [F6](figures/F6/README.md) | v13 蛋白组冻结结果和 v14 渲染器。 |
-| [F7](figures/F7/README.md) | 小鼠脑 Xenium v13/v15 源表、保存的坐标与 ROI 边界、已对齐的历史判定。 |
-| [F8](figures/F8/README.md) | 黑色素瘤 v18–v21 上游清单、冻结细胞和克隆表、已核验的 v22 绘图器。 |
-| [S1](figures/S1/README.md) | FINAL20 正式汇总工作表、各方法的可用分母及共同设置的分区结果。 |
-| [S2](figures/S2/README.md) | 冻结图谱矩阵、七页顺序和终稿工作表。 |
-| [S3](figures/S3/README.md) | 已封存的 45 条消融成绩，逐数据集配对后计算十根柱。 |
-| [S4](figures/S4/README.md) | 270 条已匹配的 Leiden 和 CREST 评分重画八面板，逐条核对正式工作簿与 84 个数据矢量对象。 |
+| [F2](figures/F2/README.md) | Verified MAIN6 prediction workbook, including six zero scores for two empty predictions in panel b. |
+| [F3](figures/F3/README.md) | FINAL20 metrics, frozen retina UMAP coordinates, and per-cell calls. The accepted figure uses the checked historical panel b layer. The independent version draws panel b from the saved coordinates and calls. |
+| [F4](figures/F4/README.md) | Pancreas v3 coordinates and expression matrix, v4 beta-cell scores, and pathway tables. |
+| [F5](figures/F5/README.md) | Kidney injury, external RNA, and Xenium v7 input manifest, with saved t-SNE coordinates, calibration, and neighborhood results. |
+| [F6](figures/F6/README.md) | Frozen v13 proteomics results and v14 rendering code. |
+| [F7](figures/F7/README.md) | Mouse brain Xenium v13/v15 tables, saved coordinates and ROI boundaries, and aligned historical calls. |
+| [F8](figures/F8/README.md) | Melanoma v18–v21 upstream inputs, frozen cell and clone tables, and the verified v22 renderer. |
+| [S1](figures/S1/README.md) | FINAL20 summary worksheets, per-method denominators, and shared-setting partition results. |
+| [S2](figures/S2/README.md) | Frozen atlas matrix, seven-page order, and manuscript worksheets. |
+| [S3](figures/S3/README.md) | 45 archived ablation scores, paired by dataset and summarized into ten bars. |
+| [S4](figures/S4/README.md) | 270 matched Leiden and CREST scores for eight panels, checked against the manuscript workbook and 84 vector data objects. |
 
-F2、F3、S1、S2 的历史布局脚本从本仓库读取。个案中仍按原运行清单读取超算的历史绘图代码及冻结数据，实际使用的文件均在清单中锁定。代码版本和更早的实验溯源见先前的 Git 提交与 `final_trace_20261207`。S4 当前入口是重新编写的八面板重绘程序。早期模拟包装脚本的原路径和文件大小已存证，图 2 复跑读取冻结结果。
+The repository provides the historical layout scripts for F2, F3, S1, and S2. Figure replays also use saved plotting code and result files identified by the input manifest. The bundle preserves the source checks and early simulation-wrapper evidence. Figure 2 uses the frozen simulation outputs, and S4 uses a reconstructed eight-panel rendering entry.

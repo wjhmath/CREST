@@ -1,7 +1,14 @@
-# 补图 S1 · 真实数据检测与分区
+# Supplementary Figure S1 — Detection and partitioning in real datasets
 
-`reproduced.pdf` 从随稿工作簿的 Supp. Fig. 1a–g 七张表重画，保留历史补图的排版。a–d 每项展示 189 个可用数据集与方法组合，并逐方法标注各自样本数。e 展示 169 个同数据集配对，方向为对照方法减 CREST。f、g 各使用 70 个分区结果。中心点为数据集等权均值，线段为四分位距。每个均值、四分位数与样本数均由逐次输入独立重算并核对。
+`reproduced.pdf` redraws all seven panels from the Supp. Fig. 1a–g worksheets while preserving the historical layout. Panels a–d each show 189 available dataset–method combinations and indicate the sample size for each method. Panel e shows 169 comparisons paired within datasets, with the comparator value minus CREST. Panels f and g each use 70 saved partitions. Center points are dataset-weighted means with equal weight per dataset, and line segments show the interquartile range. All means, quartiles, and sample sizes are recomputed and checked from the saved per-run inputs.
 
-`stage03_numeric.json` 保存七个面板的样本覆盖，`comparison.json` 保存纸面图的词数、矢量对象及像素差异。显示版式按此处可用的 Liberation Sans 字体与 Matplotlib 版本生成，存在微小像素差异。
+`stage03_numeric.json` records sample coverage for the seven panels. `comparison.json` records manuscript word counts, vector objects, and pixel differences. Small pixel differences reflect the available Liberation Sans fonts and Matplotlib version.
 
-在仓库根目录执行 `./crest verify S1` 可输出到新的超算目录。冻结读取路径与 SHA-256 见 [输入清单](../../config/frozen_inputs.tsv)。第三步证明与图件保存在 `/home/liyang/BioJiaheWang/CREST_repository_audit/step03_figure_reproduction_20261208/S1`。
+## Verify this figure
+
+Configure the data and runtime as described in the [main README](../../README.md),
+then run `./crest verify S1` from the repository root. See the
+[frozen input manifest](../../config/frozen_inputs.tsv) for the file fingerprints and
+[the accepted PDF](../../publication/figures/S1.pdf) for the archived redraw.
+The detailed figure evidence is included in the
+[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).

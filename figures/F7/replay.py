@@ -3,23 +3,24 @@ import argparse
 import hashlib
 import json
 import tempfile
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-audit = Path(__file__).resolve().parents[2]
+run_root = Path(os.environ["CREST_DRAW_RUN"]).resolve()
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--out', type=Path, help='an uncreated output directory under the HPC audit root')
+parser.add_argument('--out', type=Path, help='an uncreated output directory under the current run directory')
 args = parser.parse_args()
 if args.out is None:
-    output = Path(tempfile.mkdtemp(prefix='F7_redraw_',dir=audit))
+    output = Path(tempfile.mkdtemp(prefix='F7_redraw_', dir=run_root))
 else:
     output = args.out.resolve()
-    if audit not in output.parents:
-        parser.error('--out must be under the HPC audit root')
+    if run_root not in output.parents:
+        parser.error('--out must be under the current run directory')
     output.mkdir()
 
-project = Path('/home/liyang/BioJiaheWang/RARECELL')
+project = historical_data_root / "RARECELL"
 root = project / 'scRareCell/paper_figures/Figure7_spatial'
 archive = root / 'figures/XeniumPrime5K_MouseBrain_XOA300/paper_v17_reference_contrast/run_3fb515934a25'
 source = archive / 'render_source.py'

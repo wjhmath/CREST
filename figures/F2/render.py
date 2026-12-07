@@ -10,7 +10,7 @@ import openpyxl
 import pandas as pd
 
 OUT = Path(__file__).resolve().parent
-AUDIT = OUT.parent.parent
+AUDIT = Path(os.environ["CREST_DATA_ROOT"]) / "CREST_repository_audit"
 TRACE = AUDIT / "final_trace_20261207"
 PROJECT = Path(os.environ["CREST_FINAL_REPO"]) / "historical"
 SOURCE = PROJECT / "scRareCell/paper_figures/Figure2_simulation/scripts/plot_figure2_final_v5_CREST_11methods.py"
@@ -40,8 +40,12 @@ def load_pub():
     return det, part, summary, methods, partition_methods
 
 source = SOURCE.read_text()
-source, root_count = re.subn(r"^ROOT = Path\(.+\)$", "ROOT = " + repr(str(OUT)), source, flags=re.M)
-source = source.replace("ROOT = ", "ROOT = Path(", 1).replace("\nFIG2", ")\nFIG2", 1)
+source, root_count = re.subn(
+    r"^ROOT[ \t]*=[ \t]*[^\n]+$",
+    lambda _: f"ROOT = Path({str(OUT)!r})",
+    source,
+    flags=re.M,
+)
 source, destination_count = re.subn(r"^OUTDIR = .+$", "OUTDIR = ROOT", source, flags=re.M)
 assert root_count == destination_count == 1
 source = "\n".join(line for line in source.splitlines() if not line.lstrip().startswith(("fig.savefig(PNG,", "fig.savefig(SVG,")))

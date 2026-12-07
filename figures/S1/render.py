@@ -9,7 +9,7 @@ import openpyxl
 import pandas as pd
 
 OUT=Path(__file__).resolve().parent
-AUDIT=OUT.parent.parent
+AUDIT = Path(os.environ["CREST_DATA_ROOT"]) / "CREST_repository_audit"
 TRACE=AUDIT/"final_trace_20261207"
 SOURCE=Path(os.environ["CREST_FINAL_REPO"])/"historical/scRareCell/paper_figures/Supplementary/scripts/supplementary_current/si_figures.py"
 BOOK=TRACE/"supplied_manuscript/data/CREST_Source_Data.xlsx"

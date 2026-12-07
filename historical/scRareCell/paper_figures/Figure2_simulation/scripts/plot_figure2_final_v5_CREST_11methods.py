@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -15,7 +16,7 @@ from matplotlib.lines import Line2D
 # ============================================================
 # Paths
 # ============================================================
-ROOT = Path("/home/liyang/BioJiaheWang/RARECELL")
+ROOT = Path(os.environ.get("CREST_DATA_ROOT", "frozen-data")) / "RARECELL"
 FIG2 = ROOT / "scRareCell/paper_figures/Figure2_simulation"
 
 

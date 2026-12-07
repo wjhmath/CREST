@@ -1,7 +1,6 @@
 {
   "status": "PASS",
-  "final_repository_commit": "42250158720e0fc7fb905db5b49c63a469e0344d",
-  "pinned_python": "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+  "frozen_replay_commit": "42250158720e0fc7fb905db5b49c63a469e0344d",
   "notebook_cells_executed": 6,
   "notebook_image_outputs": 2,
   "same_terminal_and_notebook_outputs": [
@@ -11,9 +10,16 @@
     "f7_roi_counts.csv",
     "tutorial_validation.json"
   ],
+  "byte_identical_archived_plots_and_counts": [
+    "f7_whole_section.png",
+    "f7_roi_centroids.png",
+    "f7_overlap_counts.csv",
+    "f7_roi_counts.csv"
+  ],
   "same_html_and_notebook_images": true,
-  "paper_F7_crest_verify": "/home/liyang/BioJiaheWang/CREST_repository_audit/crest_final_run_oydep151/validation.json",
-  "paper_F7_redraw": "/home/liyang/BioJiaheWang/CREST_repository_audit/crest_final_run_oydep151/F7/F7.pdf",
+  "accepted_F7": "../publication/figures/F7.pdf",
+  "cells": 62455,
+  "stored_clusters": 29,
   "whole_section_counts": [
     {
       "cluster": "C25",
@@ -45,5 +51,6 @@
       "all_cells": 1268,
       "crest_cluster": 141
     }
-  ]
+  ],
+  "same_output_from_restored_data_root": true
 }

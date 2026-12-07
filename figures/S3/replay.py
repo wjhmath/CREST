@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import tempfile
 import importlib.util
+import os
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -11,19 +12,19 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MultipleLocator
 from matplotlib.transforms import ScaledTranslation
 
-audit = Path(__file__).resolve().parents[2]
+run_root = Path(os.environ["CREST_DRAW_RUN"]).resolve()
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--out', type=Path, help='an uncreated output directory under the HPC audit root')
+parser.add_argument('--out', type=Path, help='an uncreated output directory under the current run directory')
 args = parser.parse_args()
 if args.out is None:
-    out = Path(tempfile.mkdtemp(prefix='S3_redraw_',dir=audit))
+    out = Path(tempfile.mkdtemp(prefix='S3_redraw_', dir=run_root))
 else:
     out = args.out.resolve()
-    if audit not in out.parents:
-        parser.error('--out must be under the HPC audit root')
+    if run_root not in out.parents:
+        parser.error('--out must be under the current run directory')
     out.mkdir()
 
-project = Path('/home/liyang/BioJiaheWang/RARECELL')
+project = historical_data_root / "RARECELL"
 supp = project/'scRareCell/paper_figures/Supplementary'
 style = supp/'scripts/plot_SF05_ablation.py'
 expected = '6cc6e6bbfadd332ae82afab395efdc40d2724b61d1cd70448d01c11be59a709d'
