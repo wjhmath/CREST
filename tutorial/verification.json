@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "final_repository_commit": "42250158720e0fc7fb905db5b49c63a469e0344d",
+  "pinned_python": "/home/liyang/BioJiaheWang/RARECELL/rarecell_env/bin/python",
+  "notebook_cells_executed": 6,
+  "notebook_image_outputs": 2,
+  "same_terminal_and_notebook_outputs": [
+    "f7_whole_section.png",
+    "f7_roi_centroids.png",
+    "f7_overlap_counts.csv",
+    "f7_roi_counts.csv",
+    "tutorial_validation.json"
+  ],
+  "same_html_and_notebook_images": true,
+  "paper_F7_crest_verify": "/home/liyang/BioJiaheWang/CREST_repository_audit/crest_final_run_oydep151/validation.json",
+  "paper_F7_redraw": "/home/liyang/BioJiaheWang/CREST_repository_audit/crest_final_run_oydep151/F7/F7.pdf",
+  "whole_section_counts": [
+    {
+      "cluster": "C25",
+      "allen_reference": "Car3 Glut",
+      "crest_cluster": 468,
+      "reference_highlight": 384,
+      "overlap": 379
+    },
+    {
+      "cluster": "C27",
+      "allen_reference": "CHOR",
+      "crest_cluster": 153,
+      "reference_highlight": 134,
+      "overlap": 133
+    }
+  ],
+  "roi_counts": [
+    {
+      "cluster": "C25",
+      "width_um": 600,
+      "height_um": 600,
+      "all_cells": 1012,
+      "crest_cluster": 125
+    },
+    {
+      "cluster": "C27",
+      "width_um": 600,
+      "height_um": 600,
+      "all_cells": 1268,
+      "crest_cluster": 141
+    }
+  ]
+}

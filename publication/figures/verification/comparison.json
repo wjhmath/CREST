@@ -1,0 +1,1016 @@
+[
+  {
+    "figure": "F2",
+    "redraw": "F2/reproduced.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure2.pdf",
+    "reference_sha256": "981b305d9fcb2850041ca6765acbdbb1a1e97a048aaed24d71f4f64bd3ab906e",
+    "redraw_sha256": "e624e3e52477e4256064c7197896982dfa297fcd4a23faa1422e60919800fdd6",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F2",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "6",
+        "original_width_pt": 1836.474365234375,
+        "original_height_pt": 1396.8780517578125,
+        "new_width_pt": 1836.474365234375,
+        "new_height_pt": 1396.8780517578125,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            3673,
+            2794
+          ],
+          "comparison_resampled": false,
+          "pixels": 10262362,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            7346,
+            5588
+          ],
+          "comparison_resampled": false,
+          "pixels": 41049448,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            3673,
+            2794
+          ],
+          "comparison_resampled": false,
+          "pixels": 10262362,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F3",
+    "redraw": "F3/reproduced.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure3.pdf",
+    "reference_sha256": "e20da91c5d2273144fab8545c37872386c320083585656b3ca55906f1678693a",
+    "redraw_sha256": "a377c1bb9251f51831537fece53ee793b77bebcfc77e39922a982c63bb285346",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F3",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "8",
+        "original_width_pt": 612.0,
+        "original_height_pt": 738.8400268554688,
+        "new_width_pt": 612.0,
+        "new_height_pt": 738.8400268554688,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1224,
+            1478
+          ],
+          "comparison_resampled": false,
+          "pixels": 1809072,
+          "non_identical_pixels": 3254,
+          "non_identical_percent": 0.17987122679473233,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.000599570755982441,
+          "max_channel_delta": 1
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2448,
+            2956
+          ],
+          "comparison_resampled": false,
+          "pixels": 7236288,
+          "non_identical_pixels": 12940,
+          "non_identical_percent": 0.1788209645608356,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.000596069881869452,
+          "max_channel_delta": 1
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1224,
+            1478
+          ],
+          "comparison_resampled": false,
+          "pixels": 1809072,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F4",
+    "redraw": "F4/reproduced.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure4.pdf",
+    "reference_sha256": "296d506e8c30ad6cc1df1345d9020b0ce610afde0fb8d6c3f7a060ac6a07381f",
+    "redraw_sha256": "5ad252dceb08e4ca071806b99feb292934c264cf3b165d6b914d8a8c28158991",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F4",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "10",
+        "original_width_pt": 510.2362060546875,
+        "original_height_pt": 459.21258544921875,
+        "new_width_pt": 510.2362060546875,
+        "new_height_pt": 459.21258544921875,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1021,
+            919
+          ],
+          "comparison_resampled": false,
+          "pixels": 938299,
+          "non_identical_pixels": 844,
+          "non_identical_percent": 0.08995000527550387,
+          "pixels_channel_delta_gt_32": 149,
+          "pixels_channel_delta_gt_32_percent": 0.015879799509538006,
+          "mean_absolute_channel_delta": 0.010173729269667772,
+          "max_channel_delta": 56
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2041,
+            1837
+          ],
+          "comparison_resampled": false,
+          "pixels": 3749317,
+          "non_identical_pixels": 3037,
+          "non_identical_percent": 0.08100141972524595,
+          "pixels_channel_delta_gt_32": 605,
+          "pixels_channel_delta_gt_32_percent": 0.016136272286392427,
+          "mean_absolute_channel_delta": 0.010526628361023265,
+          "max_channel_delta": 56
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1021,
+            919
+          ],
+          "comparison_resampled": false,
+          "pixels": 938299,
+          "non_identical_pixels": 364,
+          "non_identical_percent": 0.0387936041709519,
+          "pixels_channel_delta_gt_32": 172,
+          "pixels_channel_delta_gt_32_percent": 0.01833104372913112,
+          "mean_absolute_channel_delta": 0.011611082039591502,
+          "max_channel_delta": 55
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F5",
+    "redraw": "F5/reproduced.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure5.pdf",
+    "reference_sha256": "ac13cc2c5acde414069297d495dcaec46acc29ae4c14a41cd6557be040e89d78",
+    "redraw_sha256": "77542ef7a520c63132c9cbe13bad75fca34715cab4dfe9a077c0e58778cbf1f5",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F5",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "12",
+        "original_width_pt": 510.2362060546875,
+        "original_height_pt": 731.3385620117188,
+        "new_width_pt": 510.2362060546875,
+        "new_height_pt": 731.3385620117188,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1021,
+            1463
+          ],
+          "comparison_resampled": false,
+          "pixels": 1493723,
+          "non_identical_pixels": 1996,
+          "non_identical_percent": 0.1336258462914476,
+          "pixels_channel_delta_gt_32": 303,
+          "pixels_channel_delta_gt_32_percent": 0.020284885484122557,
+          "mean_absolute_channel_delta": 0.012826563782798641,
+          "max_channel_delta": 192
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2041,
+            2926
+          ],
+          "comparison_resampled": false,
+          "pixels": 5971966,
+          "non_identical_pixels": 7665,
+          "non_identical_percent": 0.12834969254680953,
+          "pixels_channel_delta_gt_32": 1144,
+          "pixels_channel_delta_gt_32_percent": 0.01915617068148077,
+          "mean_absolute_channel_delta": 0.013268606463376829,
+          "max_channel_delta": 215
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1021,
+            1463
+          ],
+          "comparison_resampled": false,
+          "pixels": 1493723,
+          "non_identical_pixels": 548,
+          "non_identical_percent": 0.03668685559504674,
+          "pixels_channel_delta_gt_32": 247,
+          "pixels_channel_delta_gt_32_percent": 0.016535863744482744,
+          "mean_absolute_channel_delta": 0.010726888452544414,
+          "max_channel_delta": 192
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F6",
+    "redraw": "F6/reproduced.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure6.pdf",
+    "reference_sha256": "c08282571893a1b8d0c9041e98eb86748c53bb1177ab26217b6aed8b5422418e",
+    "redraw_sha256": "c08282571893a1b8d0c9041e98eb86748c53bb1177ab26217b6aed8b5422418e",
+    "byte_identical": true,
+    "pages": [
+      {
+        "figure": "F6",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "14",
+        "original_width_pt": 510.2362060546875,
+        "original_height_pt": 481.8897705078125,
+        "new_width_pt": 510.2362060546875,
+        "new_height_pt": 481.8897705078125,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1021,
+            964
+          ],
+          "comparison_resampled": false,
+          "pixels": 984244,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2041,
+            1928
+          ],
+          "comparison_resampled": false,
+          "pixels": 3935048,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1021,
+            964
+          ],
+          "comparison_resampled": false,
+          "pixels": 984244,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F7",
+    "redraw": "F7/F7.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure7.pdf",
+    "reference_sha256": "69a844c896978412548f40290327eb508a0e24f8a304df04563c04446503aefd",
+    "redraw_sha256": "daa2d0500c46ec82e699a934e7148fa796d4ef30fc031047bad5b47dd6720c2b",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F7",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "16",
+        "original_width_pt": 510.2362060546875,
+        "original_height_pt": 623.6220703125,
+        "new_width_pt": 510.2362060546875,
+        "new_height_pt": 623.6220703125,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1021,
+            1248
+          ],
+          "comparison_resampled": false,
+          "pixels": 1274208,
+          "non_identical_pixels": 48,
+          "non_identical_percent": 0.00376704588261885,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0001386482165130549,
+          "max_channel_delta": 8
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2041,
+            2495
+          ],
+          "comparison_resampled": false,
+          "pixels": 5092295,
+          "non_identical_pixels": 75,
+          "non_identical_percent": 0.0014728133385830946,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 5.943620050815333e-05,
+          "max_channel_delta": 9
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1021,
+            1248
+          ],
+          "comparison_resampled": false,
+          "pixels": 1274208,
+          "non_identical_pixels": 1090,
+          "non_identical_percent": 0.08554333358446972,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0004196070552583775,
+          "max_channel_delta": 1
+        }
+      }
+    ]
+  },
+  {
+    "figure": "F8",
+    "redraw": "F8/F8.pdf",
+    "reference": "supplied_manuscript/manuscript_source/figures/Figure8.pdf",
+    "reference_sha256": "bac17e3454c68748d755b82ee21dc9567cbe42a924a34087e4338ac3e66a39e1",
+    "redraw_sha256": "dfd6abec7e03cf686f8ebfa1717d15febe8b51ec5e5831686e8a959991e86ff9",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "F8",
+        "figure_page": 1,
+        "compiled_document": "CREST_manuscript.pdf",
+        "compiled_pages": "18",
+        "original_width_pt": 510.2362060546875,
+        "original_height_pt": 467.7165222167969,
+        "new_width_pt": 510.2362060546875,
+        "new_height_pt": 467.7165222167969,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1021,
+            936
+          ],
+          "comparison_resampled": false,
+          "pixels": 955656,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2041,
+            1871
+          ],
+          "comparison_resampled": false,
+          "pixels": 3818711,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1021,
+            936
+          ],
+          "comparison_resampled": false,
+          "pixels": 955656,
+          "non_identical_pixels": 0,
+          "non_identical_percent": 0.0,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0,
+          "max_channel_delta": 0
+        }
+      }
+    ]
+  },
+  {
+    "figure": "S1",
+    "redraw": "S1/reproduced.pdf",
+    "reference": "supplied_manuscript/supplement_source/figures/FigS1_real_benchmark.pdf",
+    "reference_sha256": "fab7f3b516cb4bf6563195a9fdef5a68b5dd31ab9c3e61011695bf5e42ca68be",
+    "redraw_sha256": "fc4f91639a5fffc6a714370588ad706658646402b6907c63aef1aa577de1c169",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "S1",
+        "figure_page": 1,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "2",
+        "original_width_pt": 677.1578369140625,
+        "original_height_pt": 651.871337890625,
+        "new_width_pt": 677.1578369140625,
+        "new_height_pt": 652.230712890625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1355,
+            1304
+          ],
+          "comparison_resampled": false,
+          "comparison_canvas_aligned": true,
+          "pixels": 1766920,
+          "non_identical_pixels": 43032,
+          "non_identical_percent": 2.4354243542435423,
+          "pixels_channel_delta_gt_32": 11870,
+          "pixels_channel_delta_gt_32_percent": 0.6717904602358907,
+          "mean_absolute_channel_delta": 0.7077137995306333,
+          "max_channel_delta": 208
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2709,
+            2608
+          ],
+          "comparison_resampled": false,
+          "comparison_canvas_aligned": true,
+          "pixels": 7065072,
+          "non_identical_pixels": 109542,
+          "non_identical_percent": 1.55047252172377,
+          "pixels_channel_delta_gt_32": 44922,
+          "pixels_channel_delta_gt_32_percent": 0.6358321613707546,
+          "mean_absolute_channel_delta": 0.6581731934225157,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1355,
+            1304
+          ],
+          "comparison_resampled": false,
+          "comparison_canvas_aligned": true,
+          "pixels": 1766920,
+          "non_identical_pixels": 38973,
+          "non_identical_percent": 2.2057025784981774,
+          "pixels_channel_delta_gt_32": 11837,
+          "pixels_channel_delta_gt_32_percent": 0.6699228035225138,
+          "mean_absolute_channel_delta": 0.7336876221522951,
+          "max_channel_delta": 219
+        }
+      }
+    ]
+  },
+  {
+    "figure": "S2",
+    "redraw": "S2/reproduced.pdf",
+    "reference": "supplied_manuscript/supplement_source/figures/FigS2_rare_type_atlas.pdf",
+    "reference_sha256": "be23d864d7263216c117ef219738b109713e0ec551e7cc4f266586602918525c",
+    "redraw_sha256": "104fda3cad568bdf710c7026195414c4864b73d3bd41476a9182692b90e91f19",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "S2",
+        "figure_page": 1,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 11315,
+          "non_identical_percent": 0.5614660143108086,
+          "pixels_channel_delta_gt_32": 4592,
+          "pixels_channel_delta_gt_32_percent": 0.2278614173853498,
+          "mean_absolute_channel_delta": 0.24924873217351606,
+          "max_channel_delta": 206
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 29706,
+          "non_identical_percent": 0.3686673691029789,
+          "pixels_channel_delta_gt_32": 15163,
+          "pixels_channel_delta_gt_32_percent": 0.18818095057256007,
+          "mean_absolute_channel_delta": 0.26319035155324055,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 11668,
+          "non_identical_percent": 0.5789823645584192,
+          "pixels_channel_delta_gt_32": 4364,
+          "pixels_channel_delta_gt_32_percent": 0.2165477407381678,
+          "mean_absolute_channel_delta": 0.23867242936395303,
+          "max_channel_delta": 215
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 2,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 34436,
+          "non_identical_percent": 1.7087621448349097,
+          "pixels_channel_delta_gt_32": 18729,
+          "pixels_channel_delta_gt_32_percent": 0.9293589908994373,
+          "mean_absolute_channel_delta": 1.0143281760169904,
+          "max_channel_delta": 207
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 96745,
+          "non_identical_percent": 1.2006572619628255,
+          "pixels_channel_delta_gt_32": 63910,
+          "pixels_channel_delta_gt_32_percent": 0.7931573271181371,
+          "mean_absolute_channel_delta": 1.0878097514542044,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 34660,
+          "non_identical_percent": 1.719877335926878,
+          "pixels_channel_delta_gt_32": 19010,
+          "pixels_channel_delta_gt_32_percent": 0.9433026011532011,
+          "mean_absolute_channel_delta": 1.0584664013576413,
+          "max_channel_delta": 219
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 3,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 11286,
+          "non_identical_percent": 0.560026994035509,
+          "pixels_channel_delta_gt_32": 3830,
+          "pixels_channel_delta_gt_32_percent": 0.19004991911713626,
+          "mean_absolute_channel_delta": 0.1937546520052003,
+          "max_channel_delta": 160
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 27864,
+          "non_identical_percent": 0.34580716261648836,
+          "pixels_channel_delta_gt_32": 12445,
+          "pixels_channel_delta_gt_32_percent": 0.15444911494265712,
+          "mean_absolute_channel_delta": 0.20190725110360688,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 11393,
+          "non_identical_percent": 0.565336482637476,
+          "pixels_channel_delta_gt_32": 4028,
+          "pixels_channel_delta_gt_32_percent": 0.19987495410021536,
+          "mean_absolute_channel_delta": 0.22120470807736967,
+          "max_channel_delta": 215
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 4,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 36849,
+          "non_identical_percent": 1.828498556017586,
+          "pixels_channel_delta_gt_32": 20479,
+          "pixels_channel_delta_gt_32_percent": 1.0161964213054395,
+          "mean_absolute_channel_delta": 1.0662792890247412,
+          "max_channel_delta": 208
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 105257,
+          "non_identical_percent": 1.3062957405800932,
+          "pixels_channel_delta_gt_32": 73212,
+          "pixels_channel_delta_gt_32_percent": 0.908600128821359,
+          "mean_absolute_channel_delta": 1.1767292529974547,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 37420,
+          "non_identical_percent": 1.8568323690243442,
+          "pixels_channel_delta_gt_32": 20874,
+          "pixels_channel_delta_gt_32_percent": 1.0357968698827942,
+          "mean_absolute_channel_delta": 1.1238475432450403,
+          "max_channel_delta": 206
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 5,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 28165,
+          "non_identical_percent": 1.397586415648601,
+          "pixels_channel_delta_gt_32": 14490,
+          "pixels_channel_delta_gt_32_percent": 0.7190139237616983,
+          "mean_absolute_channel_delta": 0.768098905352163,
+          "max_channel_delta": 179
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 78607,
+          "non_identical_percent": 0.9755549681235395,
+          "pixels_channel_delta_gt_32": 53118,
+          "pixels_channel_delta_gt_32_percent": 0.6592228274426727,
+          "mean_absolute_channel_delta": 0.8551182910196123,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 28418,
+          "non_identical_percent": 1.410140627015869,
+          "pixels_channel_delta_gt_32": 14872,
+          "pixels_channel_delta_gt_32_percent": 0.7379692942846084,
+          "mean_absolute_channel_delta": 0.8145509760527178,
+          "max_channel_delta": 215
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 6,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 37736,
+          "non_identical_percent": 1.8725127278862281,
+          "pixels_channel_delta_gt_32": 20502,
+          "pixels_channel_delta_gt_32_percent": 1.0173377132479184,
+          "mean_absolute_channel_delta": 1.0865203497315483,
+          "max_channel_delta": 165
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 107670,
+          "non_identical_percent": 1.3362423628666849,
+          "pixels_channel_delta_gt_32": 75189,
+          "pixels_channel_delta_gt_32_percent": 0.933135757607348,
+          "mean_absolute_channel_delta": 1.2082609488847271,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 38283,
+          "non_identical_percent": 1.8996556275617043,
+          "pixels_channel_delta_gt_32": 20852,
+          "pixels_channel_delta_gt_32_percent": 1.0347051993291188,
+          "mean_absolute_channel_delta": 1.1454050593968024,
+          "max_channel_delta": 215
+        }
+      },
+      {
+        "figure": "S2",
+        "figure_page": 7,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "3,4,5,6,7,8,9",
+        "original_width_pt": 597.5999755859375,
+        "original_height_pt": 842.4000244140625,
+        "new_width_pt": 597.5999755859375,
+        "new_height_pt": 842.4000244140625,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 31332,
+          "non_identical_percent": 1.5547373539890634,
+          "pixels_channel_delta_gt_32": 17853,
+          "pixels_channel_delta_gt_32_percent": 0.8858906543076328,
+          "mean_absolute_channel_delta": 0.9612620704028264,
+          "max_channel_delta": 208
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2391,
+            3370
+          ],
+          "comparison_resampled": false,
+          "pixels": 8057670,
+          "non_identical_pixels": 90008,
+          "non_identical_percent": 1.1170474839500748,
+          "pixels_channel_delta_gt_32": 60548,
+          "pixels_channel_delta_gt_32_percent": 0.7514331065928488,
+          "mean_absolute_channel_delta": 1.0393889300504984,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1196,
+            1685
+          ],
+          "comparison_resampled": false,
+          "pixels": 2015260,
+          "non_identical_pixels": 31757,
+          "non_identical_percent": 1.5758264442305212,
+          "pixels_channel_delta_gt_32": 17977,
+          "pixels_channel_delta_gt_32_percent": 0.892043706519258,
+          "mean_absolute_channel_delta": 1.003312227702629,
+          "max_channel_delta": 219
+        }
+      }
+    ]
+  },
+  {
+    "figure": "S3",
+    "redraw": "S3/S3.pdf",
+    "reference": "supplied_manuscript/supplement_source/figures/FigS3_ablation.pdf",
+    "reference_sha256": "ad3b258bc3a26107ad2348fa14ece3d4c0872f0e381c89b8376453600eaaab5d",
+    "redraw_sha256": "94eb61f443fb274f7b32f31198de747a154c79b7d825cd1fce2e0aeb237bafb0",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "S3",
+        "figure_page": 1,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "10",
+        "original_width_pt": 460.40899658203125,
+        "original_height_pt": 207.72340393066406,
+        "new_width_pt": 460.40899658203125,
+        "new_height_pt": 207.72340393066406,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            921,
+            416
+          ],
+          "comparison_resampled": false,
+          "pixels": 383136,
+          "non_identical_pixels": 1248,
+          "non_identical_percent": 0.3257328990228013,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.006981855007099307,
+          "max_channel_delta": 12
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            1842,
+            831
+          ],
+          "comparison_resampled": false,
+          "pixels": 1530702,
+          "non_identical_pixels": 2632,
+          "non_identical_percent": 0.17194725034657302,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.0036956899514079163,
+          "max_channel_delta": 16
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            921,
+            416
+          ],
+          "comparison_resampled": false,
+          "pixels": 383136,
+          "non_identical_pixels": 1244,
+          "non_identical_percent": 0.32468888332080514,
+          "pixels_channel_delta_gt_32": 0,
+          "pixels_channel_delta_gt_32_percent": 0.0,
+          "mean_absolute_channel_delta": 0.00726373924663827,
+          "max_channel_delta": 12
+        }
+      }
+    ]
+  },
+  {
+    "figure": "S4",
+    "redraw": "S4/S4.pdf",
+    "reference": "supplied_manuscript/supplement_source/figures/FigS4_matched_input.pdf",
+    "reference_sha256": "886850b84315e870c5a0efdcbc206e6d1f706c745ba8653aad29a81b69c9079c",
+    "redraw_sha256": "f6013be99fef01a7b0a708bb3eed10547264c1bd35674f08f619dd179e6b5634",
+    "byte_identical": false,
+    "pages": [
+      {
+        "figure": "S4",
+        "figure_page": 1,
+        "compiled_document": "CREST_Supplementary.pdf",
+        "compiled_pages": "11",
+        "original_width_pt": 721.24560546875,
+        "original_height_pt": 390.29974365234375,
+        "new_width_pt": 721.24560546875,
+        "new_height_pt": 390.29974365234375,
+        "same_visible_word_multiset": true,
+        "MuPDF_144": {
+          "reference_size_pixels": [
+            1443,
+            781
+          ],
+          "comparison_resampled": false,
+          "pixels": 1126983,
+          "non_identical_pixels": 16850,
+          "non_identical_percent": 1.4951423402127628,
+          "pixels_channel_delta_gt_32": 3880,
+          "pixels_channel_delta_gt_32_percent": 0.34428203442287947,
+          "mean_absolute_channel_delta": 0.25358146484907046,
+          "max_channel_delta": 208
+        },
+        "MuPDF_288": {
+          "reference_size_pixels": [
+            2885,
+            1562
+          ],
+          "comparison_resampled": false,
+          "pixels": 4506370,
+          "non_identical_pixels": 38895,
+          "non_identical_percent": 0.8631115509822762,
+          "pixels_channel_delta_gt_32": 12660,
+          "pixels_channel_delta_gt_32_percent": 0.2809356533085388,
+          "mean_absolute_channel_delta": 0.23892401200966631,
+          "max_channel_delta": 208
+        },
+        "Poppler_144": {
+          "reference_size_pixels": [
+            1443,
+            781
+          ],
+          "comparison_resampled": false,
+          "pixels": 1126983,
+          "non_identical_pixels": 16083,
+          "non_identical_percent": 1.427084525676075,
+          "pixels_channel_delta_gt_32": 3401,
+          "pixels_channel_delta_gt_32_percent": 0.3017791750186116,
+          "mean_absolute_channel_delta": 0.2258241694861413,
+          "max_channel_delta": 219
+        }
+      }
+    ]
+  }
+]
