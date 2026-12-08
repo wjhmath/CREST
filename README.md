@@ -1,29 +1,40 @@
 # CREST
 
-CREST identifies rare cell populations in single-cell expression data and reports cluster assignments and rare-cell calls. This repository contains the Python method, a worked spatial example, and the workflow for reproducing 11 experimental figures from the November 28, 2026 manuscript.
+CREST identifies rare cell populations in single-cell RNA sequencing data. It takes an AnnData count matrix and returns a cluster assignment and a rare-cell call for each cell.
 
-| Goal | Start here | Result |
-| --- | --- | --- |
-| Apply CREST to a new expression matrix | [Method guide](docs/method.md) | Input preflight, or cluster assignments and rare-cell calls from a method run |
-| Explore the Figure 7 Xenium example | [Tutorial](tutorial/README.md) | A worked notebook, two plots, two tables, and a validation record |
-| Reproduce and verify the paper figures | [Paper replay guide](paper/README.md) | The selected figure PDFs, source-data links, and a validation record |
+## Install
 
-![Figure 7 whole-section tutorial preview](tutorial/example_output/f7_whole_section.png)
-
-## Start with the tutorial
-
-Open the [executed notebook](tutorial/figure_07_spatial.ipynb) or the [standalone HTML](tutorial/figure_07_spatial.html) to see the workflow and outputs. The [tutorial instructions](tutorial/README.md) give the three input files and show how to reproduce the plotted cluster counts.
-
-## Set up CREST
-
-Choose a Python environment using the [environment guide](docs/environment.md). The [method guide](docs/method.md) documents the AnnData input, CUDA run parameters, and output schema. The method command checks its input before a run using the following entry point.
+Use Linux x86-64, Python 3.9 and a CUDA-capable NVIDIA GPU for a full method run. Input preflight runs on CPU.
 
 ```bash
-PYTHONPATH="$PWD/src" python -m crest --check-input --input /path/to/counts.h5ad
+git clone https://github.com/wjhmath/CREST.git
+cd CREST
+conda create -n crest python=3.9 pip -y
+conda activate crest
+python -m pip install 'torch==1.13.1+cu117' --extra-index-url https://download.pytorch.org/whl/cu117
+python -m pip install -r environment/method.txt
+python -m pip install --no-deps .
+python -m crest --help
 ```
 
-This preflight reads and validates the input. A full method run is a separate command that fits the model and writes predictions.
+## Run CREST on scRNA-seq counts
 
-## Verify the paper
+Set `input` to your H5AD file. Put raw, nonnegative counts in `.X`, with cells in rows and genes in columns. Use unique cell IDs in `.obs_names` and unique gene IDs in `.var_names`. Reference labels are optional.
 
-Use the [replay guide](paper/README.md) to set the data and output roots. The replay uses frozen predictions, partitions, coordinates, statistics, and source tables. It records the input checksums and compares the rendered PDFs with the [accepted figures](paper/reference/). See the [availability statements](paper/availability.md) for the archive and source-data information.
+```bash
+input="/path/to/sample.h5ad"
+
+# Check counts, dimensions and cell IDs on CPU.
+python -m crest --check-input --input "$input"
+
+# Fit CREST and write cell-level results on the allocated GPU.
+python -m crest sample --input "$input" --output-dir results
+```
+
+Open `results/sample/result.csv`. The key columns are `cell_id_obs` (AnnData cell ID), `predicted_cluster` (cluster assignment) and `is_rare_pred` (rare-cell flag). See the [method guide](docs/method.md) for reference labels, parameters and other output files.
+
+## Examples and paper figures
+
+- [Human pancreas single-cell example](docs/single-cell-example.md) · inspect saved CREST calls for 8,569 cells and reproduce the paper figure.
+- [Paper reproduction](paper/README.md) · redraw and verify the 11 experimental figures from the frozen [release bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
+- [Xenium spatial tutorial](tutorial/README.md) · map saved mouse-brain clusters onto tissue.

@@ -4,20 +4,14 @@ This workflow redraws Figures 2–8 and Supplementary Figures S1–S4 from froze
 
 ## Reproduce one figure
 
-Use the compatible Linux runtime described below and point the launcher at the available copy of the frozen inputs. The values in this example are placeholders for directories on your server. The data root is the directory against which paths in [the frozen input manifest](manifests/frozen_inputs.tsv) resolve.
+Use the [replay environment](../docs/environment.md#figure-7-tutorial-and-paper-replay) and [unpack the frozen bundle](#restore-the-frozen-bundle-on-linux). Set `CREST_DATA_ROOT` to the prepared input directory and choose an output folder. Figure 4 is the human pancreas scRNA-seq case.
 
 ```bash
-checkout="/path/to/crest-checkout"
-export CREST_ENV_PREFIX="/path/to/python-environment"
-
-"$checkout/crest" show F7
-"$checkout/crest" --data-root /path/to/frozen-inputs \
-  --output-root /path/to/replay-output verify F7
+./crest show F4
+./crest --data-root "$CREST_DATA_ROOT" --output-root results/replay verify F4
 ```
 
-The data and output flags override the corresponding environment variables, `CREST_DATA_ROOT` and `CREST_OUTPUT_ROOT`. Their defaults are `frozen-data/` and `outputs/` under the checkout. Launch the command from any working directory.
-
-A successful verification writes the Figure 7 PDF, a run log, the file-access trace, and a `validation.json` receipt to a new `crest_run_*` directory. The receipt reports `PASS` and records which locked files the renderer opened. The Figure 7 tutorial works through a smaller example using the same frozen results.
+For an extracted release bundle, use the restore command below with `F4` after `verify`. Verification writes `F4/reproduced.pdf` and `validation.json` under a new `crest_run_*` directory. A successful receipt reports `PASS`.
 
 ## Reproduce all experimental figures
 
@@ -25,9 +19,9 @@ A successful verification writes the Figure 7 PDF, a run log, the file-access tr
 export CREST_DATA_ROOT="/path/to/frozen-inputs"
 export CREST_OUTPUT_ROOT="/path/to/replay-output"
 
-"$checkout/crest" list
-"$checkout/crest" check
-"$checkout/crest" verify
+./crest list
+./crest check
+./crest verify
 ```
 
 | Command | Purpose |
