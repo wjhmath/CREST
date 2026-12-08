@@ -18,10 +18,10 @@ struct prefix {
     size_t length;
 };
 
-static struct prefix source_root, target_root, checkout_root, output_root;
+static struct prefix source_root, target_root, checkout_root, output_root, runtime_root;
 
 static void invalid_configuration(void) {
-    fputs("CREST relocation requires valid absolute source and target roots and narrow optional checkout and output roots.\n", stderr);
+    fputs("CREST relocation requires valid absolute source and target roots and narrow optional checkout, output, and runtime roots.\n", stderr);
     _exit(2);
 }
 
@@ -60,10 +60,12 @@ static void init(void) {
     target_root = configured_prefix(getenv("CREST_RESTORE_BASE"), 1);
     checkout_root = configured_prefix(getenv("CREST_FINAL_REPO"), 0);
     output_root = configured_prefix(getenv("CREST_DRAW_RUN"), 0);
+    runtime_root = configured_prefix(getenv("CREST_RUNTIME_ROOT"), 0);
 
     if (under(source_root.value, target_root) ||
         under(source_root.value, checkout_root) || under(target_root.value, checkout_root) ||
-        under(source_root.value, output_root) || under(target_root.value, output_root)) {
+        under(source_root.value, output_root) || under(target_root.value, output_root) ||
+        under(source_root.value, runtime_root) || under(target_root.value, runtime_root)) {
         invalid_configuration();
     }
 }
@@ -76,7 +78,7 @@ static const char *read_only(const char *path, int write_mode) {
 
 static const char *translate(const char *path, char mapped[PATH_MAX], int write_mode) {
     if (path == NULL || under(path, output_root)) return path;
-    if (under(path, checkout_root) || under(path, target_root))
+    if (under(path, checkout_root) || under(path, target_root) || under(path, runtime_root))
         return read_only(path, write_mode);
     if (!under(path, source_root)) return path;
 

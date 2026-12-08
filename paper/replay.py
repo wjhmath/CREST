@@ -176,6 +176,7 @@ def draw_one(figure, row, destination, data_root):
         library_path=Path(library).expanduser().resolve(strict=True)
         runtime={
             "CREST_RESTORE_BASE":str(data_root),
+            "CREST_RUNTIME_ROOT":str(ENV),
             "LD_PRELOAD":str(library_path),
         }
         for key,value in runtime.items():
