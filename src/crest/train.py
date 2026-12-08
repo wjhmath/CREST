@@ -38,6 +38,7 @@ import anndata as ad
 
 from .encoder import ScEncoder
 from .dataset import ScDataset
+from .input_data import read_companion_cell_ids
 from .conmix import train_ConMix
 from .sdclr import train_prune
 from .training_utils import logger, setup_seed
@@ -274,7 +275,6 @@ def save_checkpoint(state, filename):
 # ═══════════════════════════════════════════════════════
 
 def run(args):
-    os.environ['CUDA_VISIBLE_DEVICES'] = '0'
     t_start = time.time()
     phase_times = {}
 
@@ -512,18 +512,7 @@ def run(args):
     if len(obs_ids) != N:
         obs_ids = [f"cell_{i}" for i in range(N)]
 
-    label_ids = None
-    for lf in [data_path_obj.with_name(f"{data_path_obj.stem}_labels.csv"),
-               data_path_obj.with_name(f"{data_path_obj.stem}_labels_full.csv"),
-               data_path_obj.with_name("labels.csv"),
-               data_path_obj.with_name("labels_full.csv")]:
-        if lf.exists():
-            try:
-                _lab = pd.read_csv(lf)
-                if "cell_id" in _lab.columns and len(_lab) == N:
-                    label_ids = _lab["cell_id"].astype(str).tolist()
-                break
-            except: pass
+    label_ids, _ = read_companion_cell_ids(data_path_obj, N)
     if label_ids is None:
         label_ids = obs_ids
 

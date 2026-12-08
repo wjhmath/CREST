@@ -6,9 +6,12 @@
 
 ## Verify this figure
 
-Configure the data and runtime as described in the [replay guide](../README.md),
-then run `./crest verify S2` from the repository root. See the
-[frozen input manifest](../manifests/frozen_inputs.tsv) for the file fingerprints and
-[the accepted PDF](../reference/S2.pdf) for the archived redraw.
-The detailed figure evidence is included in the
-[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
+Set the data root, output root, and runtime as described in the [replay guide](../README.md).
+Run `./crest verify S2` to launch the [renderer](../renderers/supplementary_02_rare_cell_atlas.py).
+The new run contains `S2/reproduced.pdf` and records 7 checked pages in `validation.json`.
+Use `./crest show S2` for input paths, fingerprints, and the manuscript page index.
+See the [source-data index](../source-data.md) for worksheet and frozen table mappings,
+and the [accepted PDF](../reference/S2.pdf) for the redraw comparison target.
+The [verification criteria](../README.md#reproduce-all-experimental-figures)
+apply to this run. The [reference evidence](../reference/verification/) records
+the original manuscript comparison.

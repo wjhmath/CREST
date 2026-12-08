@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crest-rarecell"
+version = "0.1.dev0"
+description = "Rare-cell population identification from single-cell expression data"
+requires-python = ">=3.9"
+dependencies = [
+    "anndata",
+    "h5py",
+    "igraph",
+    "leidenalg",
+    "munkres",
+    "numpy",
+    "pandas",
+    "scanpy",
+    "scikit-learn",
+    "scikit-misc",
+    "scipy",
+    "torch",
+]
+
+[project.scripts]
+crest-method = "crest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

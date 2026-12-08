@@ -2,11 +2,18 @@
 
 import argparse
 import os
+import sys
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(prog="python -m crest", description="Run the CREST rare cell detection method.")
-    parser.add_argument('experiment', type=str)
+    parser = argparse.ArgumentParser(
+        prog="python -m crest",
+        description="Run the CREST rare cell detection method.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("experiment", nargs="?", help="Experiment folder name for a method run")
+    parser.add_argument("--check-input", action="store_true",
+                        help="Inspect input counts and metadata without running the method")
     parser.add_argument("--output-dir", "--save_dir", dest="save_dir", default="save_dir",
                         help="Directory in which to create the experiment output folder")
     parser.add_argument("--input", "--data_path", dest="data_path", required=True,
@@ -33,11 +40,30 @@ def build_parser():
 
 
 def main(argv=None):
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.check_input:
+        from .input_data import check_input
+
+        try:
+            summary = check_input(args.data_path)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        print(f"Input check passed: {summary['cells']} cells by {summary['genes']} genes ({summary['dtype']}).")
+        print(f"Reference cell types: {summary['labels']}")
+        print(f"Rare-cell reference: {summary['rare_labels']}")
+        print(f"Result cell IDs: {summary['cell_ids']}")
+        for warning in summary["warnings"]:
+            print(f"Warning: {warning}", file=sys.stderr)
+        return
+    if args.experiment is None:
+        parser.error("provide an experiment name to run CREST, or use --check-input")
+    del args.check_input
 
     # Configure the explicit run before importing the numerical libraries.
     os.environ["MKL_NUM_THREADS"] = "1"
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     from .train import run
 
     run(args)

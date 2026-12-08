@@ -1,0 +1,8 @@
+# The CLI needs NumPy, pandas, Matplotlib and its image backend.
+numpy==1.24.4
+pandas==2.3.1
+matplotlib==3.9.4
+Pillow==11.3.0
+# Kernel and client for executing or rebuilding the notebook.
+ipykernel==6.31.0
+jupyter-client==8.6.3

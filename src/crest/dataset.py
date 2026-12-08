@@ -22,6 +22,8 @@ import scanpy as sc
 import scipy.sparse as sp
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
+from .input_data import detect_cell_type_column
+
 
 
 # ════════════════════════════════════════════════════════
@@ -165,23 +167,9 @@ class ScDataset(Dataset):
         # ── Read h5ad ──
         adata = sc.read_h5ad(data_path)
         
-        # ── Auto-detect cell type column ──
         if cell_type_col is None:
-            if 'cell_type' in adata.obs.columns:
-                cell_type_col = 'cell_type'
-            elif 'level1class' in adata.obs.columns:
-                cell_type_col = 'level1class'  # GSE60361
-            elif 'celltype' in adata.obs.columns:
-                cell_type_col = 'celltype'
-            else:
-                # Try to find any column with "type" or "class" in name
-                candidates = [c for c in adata.obs.columns 
-                             if 'type' in c.lower() or 'class' in c.lower()]
-                if candidates:
-                    cell_type_col = candidates[0]
-                else:
-                    cell_type_col = None
-        
+            cell_type_col = detect_cell_type_column(adata.obs.columns)
+
         # ── Gene selection ──
         selected_genes = select_genes(adata, n_hvg=n_hvg, n_gini=n_gini)
         adata = adata[:, selected_genes]

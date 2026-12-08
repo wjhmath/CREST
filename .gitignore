@@ -1,3 +1,5 @@
 /frozen-data/
 /outputs/
 __pycache__/
+/build/
+/src/*.egg-info/

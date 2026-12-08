@@ -1,36 +1,95 @@
 # CREST Figure 7 tutorial | Locate rare-cell clusters in tissue
 
-Use the frozen Figure 7 Xenium mouse brain result to align saved CREST clusters
-with spatial coordinates and Allen reference annotations. The walkthrough
-covers 62,455 cells and shows two rare-cell clusters over the full tissue
-section and inside saved 600 µm windows.
+Map the saved Xenium mouse brain clusters C25 and C27 onto 62,455 measured
+cell centroids. Compare the saved CREST assignments with Allen computational
+reference annotations across the full tissue and within two 600 µm windows.
 
 | Start here | What it contains |
 | --- | --- |
-| [Executed notebook](figure_07_spatial.ipynb) | Six steps with code, counts and two spatial plots |
-| [Standalone HTML](figure_07_spatial.html) | The same walkthrough with embedded outputs |
-| [Example outputs](example_output/) | Two plots, two count tables and the validation record |
-| [Accepted Figure 7 PDF](../paper/reference/F7.pdf) | The complete experimental figure |
+| [Executed notebook](figure_07_spatial.ipynb) | Six steps with code, counts and both plots |
+| [Standalone HTML](figure_07_spatial.html) | The walkthrough and plots in an HTML document |
+| [Example outputs](example_output/) | Two PNGs, two CSVs and a validation record |
+| [Accepted Figure 7 PDF](../paper/reference/F7.pdf) | The complete eight-panel manuscript figure |
 
-## Run the tutorial
+## Prepare the three frozen inputs
 
-Activate a Python environment with NumPy, pandas and Matplotlib. See the
-[verified environment](../paper/manifests/environment.json) for versions and
-fonts. For Jupyter, choose a kernel using the same environment. The replay
-archive's `payload/` directory contains the files listed in the
-[frozen-input manifest](../paper/manifests/frozen_inputs.tsv).
-
-Pass the input and output locations explicitly. Use the full script path when
-your current directory is outside the repository.
+Use the existing [CREST replay archive](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08)
+on your compute host. The commands below extract three files, totaling 2,280,140 bytes.
+Use a fresh input directory and keep the paths under that directory as extracted.
 
 ```bash
-python /path/to/CREST/tutorial/run_spatial.py \
-  --data-root /path/to/restored/frozen-data \
-  --output /path/to/tutorial-output
+archive="/path/to/CREST_experimental_reproduction_20261208.tar.gz"
+data_root="/path/to/figure-07-inputs"
+mkdir -p "$data_root"
+
+bundle="CREST_experimental_reproduction_20261208/payload"
+figure="$bundle/RARECELL/scRareCell/paper_figures/Figure7_spatial"
+sample="XeniumPrime5K_MouseBrain_XOA300"
+run="$figure/figures/$sample/spatial_story_v13/run_3b18efbf15b6"
+reference="$figure/analysis/$sample/allen_reference_v9"
+
+tar -xzf "$archive" -C "$data_root" --strip-components=2 \
+  "$run/ALL_CELL_DISPLAY.csv.gz" \
+  "$reference/ALLEN_COMPUTATIONAL_REFERENCE.csv.gz" \
+  "$run/ROI_GEOMETRY.json"
 ```
 
-For the notebook, set `CREST_DATA_ROOT` and `CREST_TUTORIAL_OUTPUT` before
-starting Jupyter. Launch Jupyter from the repository root or from `tutorial/`.
+The tutorial checks these SHA-256 digests before loading the files. The paths
+are relative to `data_root` and are recorded in the
+[frozen-input manifest](../paper/manifests/frozen_inputs.tsv).
+
+| Input path relative to `data_root` | Purpose | SHA-256 |
+| --- | --- | --- |
+| `RARECELL/scRareCell/paper_figures/Figure7_spatial/figures/XeniumPrime5K_MouseBrain_XOA300/spatial_story_v13/run_3b18efbf15b6/ALL_CELL_DISPLAY.csv.gz` | Centroid coordinates and saved CREST clusters | `1d30b0bc06c49af03f09e2cdbedc301607f5f599150b58a67599fe13c7ceafd0` |
+| `RARECELL/scRareCell/paper_figures/Figure7_spatial/analysis/XeniumPrime5K_MouseBrain_XOA300/allen_reference_v9/ALLEN_COMPUTATIONAL_REFERENCE.csv.gz` | Allen reference labels and support scores | `8a7a0a444955e51bbd624eb5932c8ff1d3d5cba5e30c0799ead37b6c91651de8` |
+| `RARECELL/scRareCell/paper_figures/Figure7_spatial/figures/XeniumPrime5K_MouseBrain_XOA300/spatial_story_v13/run_3b18efbf15b6/ROI_GEOMETRY.json` | Saved window centers and target cell counts | `db39c97ad8a8dd4216eb5c4ea7ae4c8ed180896e6f6d3b5d0ddab2b3574f269e` |
+
+## Run from the command line
+
+Activate the [tutorial Python environment](../docs/environment.md#figure-7-tutorial-and-paper-replay)
+with NumPy, pandas, Matplotlib and Liberation Sans. Set `repo` to the checkout
+and choose where to write the output. The script path works from any directory.
+
+```bash
+repo="/path/to/CREST"
+output="/path/to/figure-07-output"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python -I -B "$repo/tutorial/run_spatial.py" --data-root "$data_root" --output "$output"
+```
+
+## Run the notebook
+
+Set the same input and output paths in the shell that launches Jupyter.
+
+```bash
+export CREST_DATA_ROOT="$data_root"
+export CREST_TUTORIAL_OUTPUT="$output"
+cd "$repo"
+```
+
+Start your Jupyter Notebook or JupyterLab frontend from this shell. Open
+`tutorial/figure_07_spatial.ipynb`, select a kernel backed by the same replay
+Python environment, then run the six code cells in order.
+
+## Check the outputs
+
+| File | What to look for |
+| --- | --- |
+| `f7_whole_section.png` | Two panels showing the saved C25 and C27 cells and supported Allen labels. Dashed boxes mark the zoom windows. |
+| `f7_roi_centroids.png` | The two saved 600 µm windows, with total cell and target cluster counts in the panel titles. |
+| `f7_overlap_counts.csv` | Whole-section CREST, Allen and overlap counts for both clusters. |
+| `f7_roi_counts.csv` | Both window dimensions, total cells and target cells for C25 and C27. |
+| `tutorial_validation.json` | `PASS`, 62,455 input cells, 29 saved clusters and the three verified input hashes. |
+
+| Cluster | CREST cells across the section | Allen highlighted cells | Overlap | Target cells in window | All cells in window |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C25 | 468 | 384 | 379 | 125 | 1,012 |
+| C27 | 153 | 134 | 133 | 141 | 1,268 |
+
+Three runs on the validation compute host took 2.29–4.04 seconds each, with
+peak resident memory around 117.4 MiB. The
+[validation record](verification.json) gives the measurements for the Python
+command, including input checks, plotting and output writing.
 
 ## Follow the code
 
@@ -41,16 +100,12 @@ starting Jupyter. Launch Jupyter from the repository root or from `tutorial/`.
 - [results.py](crest_spatial/results.py) writes the count tables and the
   validation record.
 
-Expect 468 C25 and 153 C27 cells in the full tissue section and 125 and 141
-target cells in their respective windows. Check `tutorial_validation.json`
-for the input checksums and verified counts. For the full eight-panel
-manuscript redraw, see the [paper replay instructions](../paper/README.md).
-Run this command from the repository root.
+The [paper replay instructions](../paper/README.md) cover the complete
+eight-panel redraw, including how to prepare the full replay data.
+
+With Jupyter Client and IPython Kernel installed, regenerate the executed
+notebook and standalone HTML on the compute host.
 
 ```bash
-./crest --data-root /path/to/frozen-data --output-root /path/to/replay-output verify F7
+CREST_DATA_ROOT="$data_root" python -I -B "$repo/tutorial/build_tutorial.py"
 ```
-
-To regenerate the executed notebook and standalone HTML, run
-`CREST_DATA_ROOT=/path/to/restored/frozen-data python /path/to/CREST/tutorial/build_tutorial.py`
-in an environment with Jupyter Client and IPython Kernel.

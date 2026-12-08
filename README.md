@@ -1,28 +1,29 @@
 # CREST
 
-CREST identifies rare cell populations in single-cell data. This repository provides the method source, a spatial tutorial, and the workflow for reproducing 11 experimental figures from the November 28, 2026 manuscript.
+CREST identifies rare cell populations in single-cell expression data and reports cluster assignments and rare-cell calls. This repository contains the Python method, a worked spatial example, and the workflow for reproducing 11 experimental figures from the November 28, 2026 manuscript.
 
-| Start here | Where to go |
-| --- | --- |
-| Explore the method | [Python package](src/crest/) |
-| Follow a spatial example | [Figure 7 Xenium tutorial](tutorial/README.md) |
-| Verify a paper figure | [Paper replay guide](paper/README.md) |
-| Browse the figure outputs | [Accepted PDFs](paper/reference/) |
+| Goal | Start here | Result |
+| --- | --- | --- |
+| Apply CREST to a new expression matrix | [Method guide](docs/method.md) | Input preflight, or cluster assignments and rare-cell calls from a method run |
+| Explore the Figure 7 Xenium example | [Tutorial](tutorial/README.md) | A worked notebook, two plots, two tables, and a validation record |
+| Reproduce and verify the paper figures | [Paper replay guide](paper/README.md) | The selected figure PDFs, source-data links, and a validation record |
 
-![Figure 7 spatial tutorial preview](tutorial/example_output/f7_whole_section.png)
+![Figure 7 whole-section tutorial preview](tutorial/example_output/f7_whole_section.png)
 
-## Method code
+## Start with the tutorial
 
-`src/crest/` contains the dataset loader and feature selection, the encoder, SDCLR, ConMix, and the training pipeline. From the checkout root, use a compatible Python environment to inspect the method's command-line interface.
+Open the [executed notebook](tutorial/figure_07_spatial.ipynb) or the [standalone HTML](tutorial/figure_07_spatial.html) to see the workflow and outputs. The [tutorial instructions](tutorial/README.md) give the three input files and show how to reproduce the plotted cluster counts.
+
+## Set up CREST
+
+Choose a Python environment using the [environment guide](docs/environment.md). The [method guide](docs/method.md) documents the AnnData input, CUDA run parameters, and output schema. The method command checks its input before a run using the following entry point.
 
 ```bash
-PYTHONPATH="$PWD/src" python -m crest --help
+PYTHONPATH="$PWD/src" python -m crest --check-input --input /path/to/counts.h5ad
 ```
 
-The worked example uses saved cluster assignments and spatial coordinates. The [tutorial](tutorial/README.md) shows the input checks, cell alignment, and plotting in order.
+This preflight reads and validates the input. A full method run is a separate command that fits the model and writes predictions.
 
-## Paper figures
+## Verify the paper
 
-The paper workflow uses saved predictions, partitions, coordinates, statistics, and source tables. Its [figure catalog](paper/manifests/figures.tsv) maps each figure to its renderer and accepted output. Set the data, environment, and output locations for your server using the [replay guide](paper/README.md).
-
-Original dataset conversion scripts are recorded in the research archive. The [upstream index](paper/manifests/upstream_results.tsv) traces the prepared inputs and results used by this checkout.
+Use the [replay guide](paper/README.md) to set the data and output roots. The replay uses frozen predictions, partitions, coordinates, statistics, and source tables. It records the input checksums and compares the rendered PDFs with the [accepted figures](paper/reference/). See the [availability statements](paper/availability.md) for the archive and source-data information.

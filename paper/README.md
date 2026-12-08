@@ -39,29 +39,69 @@ export CREST_OUTPUT_ROOT="/path/to/replay-output"
 | `./crest draw [FIGURE ...]` | Redraw the selected figures from existing results. Omitting figure identifiers selects all 11. |
 | `./crest verify [FIGURE ...]` | Redraw, check the recorded file reads and frozen fingerprints, and compare the PDFs with the accepted redraws. |
 
-For example, `./crest verify F2 S4` redraws Figure 2 and Supplementary Figure S4. Verification first compares PDF page objects and graphics streams. It compares rendered pixels when those PDF structures differ. The manuscript PDF fingerprints are checked separately, and Figure 3 includes a verified independent redraw of panel b.
+For example, `./crest verify F2 S4` redraws Figure 2 and Supplementary Figure S4.
 
-### Use the verified bundle
+A `verify` run checks the repository and frozen manifests, compares the measured
+runtime with the recorded environment, and checks that the renderer's recorded
+frozen file reads are listed in the figure's manifest. The new PDF passes if its
+page objects and graphics streams match the accepted redraw or if every
+rendered page has an identical 144 dpi pixel SHA-256. The original manuscript
+PDF fingerprint is checked separately. Figure 3 also verifies the independent
+redraw of panel b. See `validation.json` in the new `crest_run_*` directory for
+the checked pages and which comparison passed. The
+[reference evidence](reference/verification/) documents the earlier
+manuscript-to-accepted-redraw comparison. The [source-data index](source-data.md)
+connects the 11 figures to their manuscript worksheets and frozen tables.
 
-On the server, download the archive and matching `.sha256` file from [the private Release](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08). Run the following in the download directory before extracting the archive.
+## Restore the frozen bundle on Linux
+
+Obtain the archive and matching `.sha256` file from
+[the existing private release](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08)
+using the project access supplied for review. The release contains the original
+verified Git snapshot. Use the current checkout to run the organized workflow.
+The archive's `README.md` and `restore_verify.sh` document the original restore.
+
+Replace the four directory placeholders below with the actual checkout,
+download, restore, and output locations. Set `CREST_ENV_PREFIX` to the
+compatible Python environment. The read-only adapter redirects frozen code's
+archived paths to the extracted `payload/`. The original aliases come from
+the bundle and are passed only to the verification command.
 
 ```bash
-sha256sum -c CREST_experimental_reproduction_20261208.tar.gz.sha256
+(
+  set -eu
+  checkout="/path/to/crest-checkout"
+  downloads="/path/to/download-directory"
+  restore_dir="/path/to/bundle-restore"
+  output_dir="/path/to/replay-output"
+  export CREST_ENV_PREFIX="/path/to/python-environment"
+
+  archive=CREST_experimental_reproduction_20261208.tar.gz
+  cd "$downloads"
+  sha256sum -c "$archive.sha256"
+  mkdir -p "$restore_dir" "$output_dir"
+  tar -xzf "$archive" -C "$restore_dir"
+  archive_root="$restore_dir/${archive%.tar.gz}"
+
+  relocation_library="$output_dir/crest-relocate.so"
+  cc -O2 -shared -fPIC -o "$relocation_library" "$checkout/paper/support/relocate.c" -ldl
+  legacy_data_root="$(sed -n 's/^static const char source\[\] = "\([^"]*\)";$/\1/p' "$archive_root/support/relocate.c")"
+  test -n "$legacy_data_root"
+
+  CREST_RELOCATION_LIBRARY="$relocation_library" \
+  CREST_LEGACY_DATA_ROOT="$legacy_data_root" \
+    "$checkout/crest" verify --data-root "$archive_root/payload" --output-root "$output_dir"
+)
 ```
 
-The published bundle contains the verified Git snapshot, 307 locked frozen files, and figure comparison records. Its `payload/` directory preserves paths relative to the data root. The archive's `README.md` and `restore_verify.sh` document the previously validated restore on the original, already configured Linux environment. The restore receipt records all 11 figures and zero reads from the original experiment data. Set `CREST_DATA_ROOT` to the extracted `payload/` while using the compatible installed runtime. The repository includes a read-only path adapter for immutable renderer snapshots that expect the original archive layout. Compile it on Linux and load it only for the renderer:
+The acceptance run of the organized checkout through this restored-input
+route verified all 11 figures across 17 pages. It checked 307 distinct frozen
+file hashes and found zero physical reads from the original experiment tree.
+The archive's restore receipt and the runtime's `validation.json` apply to
+their individually recorded commits.
 
-```bash
-archive_root="/path/to/extracted/CREST_experimental_reproduction_20261208"
-export CREST_DATA_ROOT="$archive_root/payload"
-mkdir -p "$CREST_OUTPUT_ROOT"
-export CREST_RELOCATION_LIBRARY="$CREST_OUTPUT_ROOT/crest-relocate.so"
-cc -O2 -shared -fPIC -o "$CREST_RELOCATION_LIBRARY" "$checkout/paper/support/relocate.c" -ldl
-export CREST_LEGACY_DATA_ROOT="$(sed -n 's/^static const char source\[\] = "\([^"]*\)";$/\1/p' "$archive_root/support/relocate.c")"
-"$checkout/crest" verify
-```
-
-The original preprocessing snapshots and historical checks are indexed in the [archived Git snapshot](https://github.com/wjhmath/CREST/tree/reproduction-2026-12-08). The current figure entry points and method sources live in this checkout.
+The original preprocessing snapshots and historical checks are indexed in the
+[archived Git snapshot](https://github.com/wjhmath/CREST/tree/reproduction-2026-12-08).
 
 ## Runtime requirements
 
@@ -70,6 +110,8 @@ The verified runtime used Python 3.9.23, Matplotlib 3.9.4, NumPy 1.24.4, pandas 
 Rendering uses the Agg backend and single-threaded numerical libraries. Verification requires Git, Poppler and `strace`, along with Liberation Sans and DejaVu Sans matching the recorded font fingerprints. The checked package, tool, and font details are in the [environment manifest](manifests/environment.json). The Figure 6 export uses the manuscript's recorded Asia/Shanghai time zone.
 
 ## Figure and input index
+
+See the [source-data index](source-data.md) for the manuscript worksheet and frozen table mapping, and the [availability drafts](availability.md) for repository and accession information.
 
 The [figure catalog](manifests/figures.tsv) gives the replay entry and manuscript pages. The [frozen input manifest](manifests/frozen_inputs.tsv) records the relative paths and SHA-256 of files read during replay. The [upstream result index](manifests/upstream_results.tsv) traces predictions, coordinates, and statistics to their saved outputs.
 

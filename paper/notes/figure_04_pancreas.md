@@ -6,9 +6,13 @@ The final panel c labels are CREST and Unselected cells. Panel g uses OXPHOS (GO
 
 ## Verify this figure
 
-Configure the data and runtime as described in the [replay guide](../README.md),
-then run `./crest verify F4` from the repository root. See the
-[frozen input manifest](../manifests/frozen_inputs.tsv) for the file fingerprints and
-[the accepted PDF](../reference/F4.pdf) for the archived redraw.
-The detailed figure evidence is included in the
-[verified reproduction bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
+Set the data root, output root, and runtime as described in the [replay guide](../README.md).
+Run `./crest verify F4` to launch the [renderer](../renderers/figure_04_pancreas.py).
+The new run contains `F4/reproduced.pdf` and records 1 checked page in `validation.json`.
+The renderer saves its native PDF at `F4/terminal_run/figures/Figure4_Pancreas_AH_v82.pdf`.
+Use `./crest show F4` for input paths, fingerprints, and the manuscript page index.
+See the [source-data index](../source-data.md) for worksheet and frozen table mappings,
+and the [accepted PDF](../reference/F4.pdf) for the redraw comparison target.
+The [verification criteria](../README.md#reproduce-all-experimental-figures)
+apply to this run. The [reference evidence](../reference/verification/) records
+the original manuscript comparison.

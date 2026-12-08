@@ -54,5 +54,29 @@
   ],
   "same_output_from_restored_data_root": true,
   "script_output_matches_from_external_working_directory": true,
-  "notebook_cells_ran_from_repository_root": true
+  "notebook_cells_ran_from_repository_root": true,
+  "selected_archive_input_replay": {
+    "archive": "CREST_experimental_reproduction_20261208.tar.gz",
+    "input_files": 3,
+    "input_bytes": 2280140,
+    "all_outputs_byte_identical_to_examples": true,
+    "python_version": "3.9.23",
+    "library_thread_limit": 1,
+    "measurement": "GNU time for the Python command",
+    "trials": [
+      {
+        "elapsed_seconds": 4.04,
+        "peak_rss_kib": 120204
+      },
+      {
+        "elapsed_seconds": 2.29,
+        "peak_rss_kib": 120192
+      },
+      {
+        "elapsed_seconds": 2.39,
+        "peak_rss_kib": 120200
+      }
+    ],
+    "notebook_outputs_byte_identical_to_examples": true
+  }
 }
