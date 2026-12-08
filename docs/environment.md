@@ -8,17 +8,21 @@ checkout="/path/to/CREST"
 
 ## Figure 7 tutorial and paper replay
 
-Create a Python 3.9 environment and install the Python packages for the workflow you need.
+Create the recorded Linux environment with the
+[Conda package lock](../environment/replay-linux-64.lock) and install the
+[Python packages layered on it](../environment/replay-extra.txt). This recipe
+pairs the Conda Matplotlib build with FreeType 2.14.1.
 
 ```bash
-python3.9 -m venv /path/to/crest-replay-env
 export CREST_ENV_PREFIX="/path/to/crest-replay-env"
+conda create --yes --prefix "$CREST_ENV_PREFIX" --file "$checkout/environment/replay-linux-64.lock"
 python_bin="$CREST_ENV_PREFIX/bin/python"
-"$python_bin" -m pip install -r "$checkout/environment/replay.txt" \
-  -r "$checkout/environment/tutorial.txt"
+"$python_bin" -m pip install -r "$checkout/environment/replay-extra.txt"
 ```
 
-[The tutorial](../tutorial/README.md) requires only its own dependency list. The notebook also uses a Jupyter client and a Python kernel from that list. [Paper replay](../paper/README.md) uses Git, Bash, GNU `sha256sum` and `strace` on the command path. Install Poppler for `pdftoppm`. A C compiler builds the relocation adapter when replaying from an extracted archive.
+[The tutorial](../tutorial/README.md) uses NumPy, pandas, Matplotlib and
+Liberation Sans. Its notebook uses Jupyter Client and IPython Kernel.
+[Paper replay](../paper/README.md) uses Git, Bash, GNU `sha256sum` and `strace` on the command path. Install Poppler for `pdftoppm`. A C compiler builds the relocation adapter when replaying from an extracted archive.
 
 Confirm the paper environment at any working directory:
 
@@ -26,7 +30,7 @@ Confirm the paper environment at any working directory:
 "$checkout/crest" env
 ```
 
-The [replay environment manifest](../paper/manifests/environment.json) records the Python version, numerical libraries, Poppler and strace versions, FreeType and font checksums used in the accepted replay. Install the Liberation Sans and DejaVu Sans font files listed there. The exact comparison runs in Agg mode and sets the numerical libraries to one thread. The tutorial likewise provides a one-thread command for matching its saved plots.
+The [replay environment manifest](../paper/manifests/environment.json) records the Python version, numerical libraries, Poppler and strace versions, FreeType and font checksums used in the accepted replay. The validation host supplies Liberation Sans through `liberation-sans-fonts-1.07.2-16.el7` and DejaVu Sans through the locked Matplotlib build. The font names and SHA-256 values in the manifest identify the exact files for the PDF comparison. The exact comparison runs in Agg mode and sets the numerical libraries to one thread. The tutorial likewise provides a one-thread command for matching its saved plots.
 
 ## CREST method
 
@@ -62,3 +66,18 @@ A configured environment can also install the checkout with `pip install --no-de
 | Validation scope | Method installation, imports, help and input preflight; tutorial execution; frozen figure replay |
 
 The recorded hardware describes the acceptance machine. See the tutorial's measured resource table for its CPU run. The acceptance timing records cover the CPU tutorial and frozen figure replay.
+
+## Observed resource use
+
+| Workflow | Elapsed time | Peak RSS |
+| --- | --- | --- |
+| Install the CREST source package into a prepared method environment | 5.03 s | 39.9 MiB |
+| Run the Figure 7 tutorial from its three frozen inputs | 2.29–4.04 s | About 117.4 MiB |
+| Verify the 11 paper figures from restored inputs | 125.85 s | 1.34 GiB |
+
+These are supercomputer measurements for the organized delivery candidate
+`ec0684a`. Peak RSS is as reported by GNU time for each command. The full
+replay timing covers rendering, hash checks and PDF comparison. The package
+installation timing covers building and installing CREST into an environment
+with its dependencies already installed. The acceptance receipt records the
+measurements for the exact delivered checkout.
