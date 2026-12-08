@@ -6,4 +6,4 @@ if [[ -n "${CREST_ENV_PREFIX:-}" ]]; then
 else
     python="$(command -v python3)"
 fi
-exec "$python" -I -B "$repo/crest.py" "$@"
+exec "$python" -I -B "$repo/paper/replay.py" "$@"

@@ -170,7 +170,7 @@ figcaption{font-size:.87rem;color:#526976;margin:6px 0 0}
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>CREST Tutorial 01 | Mouse brain spatial plots</title><style>' + styles +
+        '<title>CREST Figure 7 | Mouse brain spatial plots</title><style>' + styles +
         '</style></head><body><div class="layout"><aside><nav aria-label="Tutorial sections">' +
         menu + '</nav></aside><main>' + "\n".join(sections) + '</main></div></body></html>\n'
     )
@@ -194,8 +194,8 @@ def main():
     checks = json.loads((figure_dir / "tutorial_validation.json").read_text(encoding="utf-8"))
     if checks["status"] != "PASS":
         raise RuntimeError("The tutorial did not pass its numeric checks")
-    (here / "Tutorial_01_spatial.ipynb").write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (here / "Tutorial_01_spatial.html").write_text(render_html(cells), encoding="utf-8")
+    (here / "figure_07_spatial.ipynb").write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (here / "figure_07_spatial.html").write_text(render_html(cells), encoding="utf-8")
     print(f"Verified notebook and HTML: {len(cells)} cells, {image_count} images")
     print({"cells": checks["cells"], "roi_counts": checks["roi_counts"]})
 

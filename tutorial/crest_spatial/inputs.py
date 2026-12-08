@@ -17,6 +17,7 @@ INPUTS = {
     "roi": ("ROI_GEOMETRY.json", "db39c97ad8a8dd4216eb5c4ea7ae4c8ed180896e6f6d3b5d0ddab2b3574f269e"),
 }
 XY = ["x_centroid", "y_centroid"]
+FROZEN_INPUT_MANIFEST = Path(__file__).resolve().parents[2] / "paper" / "manifests" / "frozen_inputs.tsv"
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ def _find_input(root: Path, rows: list[dict[str, str]], name: str, digest: str) 
     raise ValueError(f"No file with the pinned SHA-256 was found for {name}. Check the data root and manifest.")
 
 
-def load_frozen_inputs(data_root: Path, manifest: Path) -> FrozenInputs:
+def load_frozen_inputs(data_root: Path, manifest: Path = FROZEN_INPUT_MANIFEST) -> FrozenInputs:
     """Find Figure 7 files under a caller-supplied root and verify their SHA-256."""
 
     with manifest.open(encoding="utf-8", newline="") as handle:

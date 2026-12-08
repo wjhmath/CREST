@@ -1,5 +1,5 @@
 # %% [markdown]
-# CREST Tutorial 01 | Locate rare-cell clusters in mouse brain tissue
+# CREST Figure 7 tutorial | Locate rare-cell clusters in mouse brain tissue
 #
 # This tutorial follows Figure 7 using one Xenium mouse brain section. It maps
 # saved CREST clusters C25 and C27 onto measured cell centroids and compares
@@ -29,11 +29,12 @@ import sys
 tutorial = Path.cwd()
 if not (tutorial / "crest_spatial").is_dir():
     tutorial = tutorial / "tutorial"
+if not (tutorial / "crest_spatial").is_dir():
+    raise RuntimeError("Start Jupyter from the repository root or tutorial directory.")
 sys.path.insert(0, str(tutorial))
 data_root = Path(os.environ["CREST_DATA_ROOT"])
 output = Path(os.environ["CREST_TUTORIAL_OUTPUT"])
 output.mkdir(parents=True, exist_ok=True)
-manifest = tutorial.parent / "config" / "frozen_inputs.tsv"
 
 # %% [markdown]
 ## 2. Load and verify the frozen inputs
@@ -45,7 +46,7 @@ manifest = tutorial.parent / "config" / "frozen_inputs.tsv"
 # %%
 from crest_spatial.inputs import load_frozen_inputs
 
-inputs = load_frozen_inputs(data_root, manifest)
+inputs = load_frozen_inputs(data_root)
 for entry in inputs.verified.values():
     print(f"SHA-256 OK: {entry['file']}")
 
@@ -105,7 +106,7 @@ display(Image(filename=str(roi_plot)))
 # include measured cell and nucleus outlines. This tutorial uses centroids.
 #
 # ```bash
-# ./crest verify F7
+# ./crest --data-root /path/to/frozen-data --output-root /path/to/replay-output verify F7
 # ```
 #
 # The walkthrough structure follows the [DeepST spatial visualization tutorial](https://deepst-tutorials.readthedocs.io/en/latest/Tutorial%202_scRNA%20and%20ST%20data%20integration.html#Visualization-of-single-cell-data-distribution-in-ST-tissue).

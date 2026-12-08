@@ -17,7 +17,7 @@
     "f7_roi_counts.csv"
   ],
   "same_html_and_notebook_images": true,
-  "accepted_F7": "../publication/figures/F7.pdf",
+  "accepted_F7": "../paper/reference/F7.pdf",
   "cells": 62455,
   "stored_clusters": 29,
   "whole_section_counts": [
@@ -52,5 +52,7 @@
       "crest_cluster": 141
     }
   ],
-  "same_output_from_restored_data_root": true
+  "same_output_from_restored_data_root": true,
+  "script_output_matches_from_external_working_directory": true,
+  "notebook_cells_ran_from_repository_root": true
 }
