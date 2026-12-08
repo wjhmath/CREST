@@ -77,8 +77,12 @@ def environment(folder):
         fonts[name+" "+weight]={"name":font.name,"sha256":digest(font)}
     poppler=subprocess.run(["pdftoppm","-v"],capture_output=True,text=True,check=True).stderr.splitlines()[0]
     strace=subprocess.check_output(["strace","-V"],text=True).splitlines()[0]
+    executable=Path(sys.executable)
+    canonical=ENV/"bin/python"
+    if canonical.is_file() and canonical.samefile(executable):
+        executable=canonical
     return {
-        "python_executable":Path(sys.executable).relative_to(ENV).as_posix(),"python":platform.python_version(),
+        "python_executable":executable.relative_to(ENV).as_posix(),"python":platform.python_version(),
         "architecture":platform.machine(),"matplotlib_mode":"Agg","libraries":modules,
         "freetype":importlib.import_module("matplotlib.ft2font").__freetype_version__,
         "fonts":fonts,"tools":{"pdftoppm":poppler,"strace":strace},"thread_limits":ENV_VARIABLES,

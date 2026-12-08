@@ -59,11 +59,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 ## Run the notebook
 
-Set the same input and output paths in the shell that launches Jupyter.
+Set the checkout path, the extracted input directory and the output directory
+in the shell that launches Jupyter.
 
 ```bash
-export CREST_DATA_ROOT="$data_root"
-export CREST_TUTORIAL_OUTPUT="$output"
+repo="/path/to/CREST"
+export CREST_DATA_ROOT="/path/to/figure-07-inputs"
+export CREST_TUTORIAL_OUTPUT="/path/to/figure-07-output"
 cd "$repo"
 ```
 
@@ -79,7 +81,7 @@ Python environment, then run the six code cells in order.
 | `f7_roi_centroids.png` | The two saved 600 µm windows, with total cell and target cluster counts in the panel titles. |
 | `f7_overlap_counts.csv` | Whole-section CREST, Allen and overlap counts for both clusters. |
 | `f7_roi_counts.csv` | Both window dimensions, total cells and target cells for C25 and C27. |
-| `tutorial_validation.json` | `PASS`, 62,455 input cells, 29 saved clusters and the three verified input hashes. |
+| `tutorial_validation.json` | `PASS`, 62,455 input cells, 29 saved clusters and the three verified input hashes. The report shows `IN_PROGRESS` while the outputs are being written. |
 
 | Cluster | CREST cells across the section | Allen highlighted cells | Overlap | Target cells in window | All cells in window |
 | --- | ---: | ---: | ---: | ---: | ---: |

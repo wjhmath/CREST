@@ -62,6 +62,8 @@ def check_input(data_path):
             raise ValueError("AnnData .X must contain at least one cell and one gene.") from exc
         if matrix is None or min(adata.shape) == 0:
             raise ValueError("AnnData .X must contain at least one cell and one gene.")
+        if matrix.shape != adata.shape:
+            raise ValueError(f"AnnData .X shape {matrix.shape} does not match the cell and gene metadata shape {adata.shape}.")
         if np.dtype(matrix.dtype).kind not in "biuf":
             raise ValueError("AnnData .X must use a real numeric dtype for counts.")
         if not adata.var_names.is_unique:

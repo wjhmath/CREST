@@ -36,6 +36,10 @@ def split_cells():
 
 
 def execute_cells(cells):
+    data_root = os.environ.get("CREST_DATA_ROOT", "")
+    if not data_root.strip():
+        raise ValueError("Set CREST_DATA_ROOT to the extracted input directory.")
+    data_root = Path(data_root).expanduser().resolve()
     with tempfile.TemporaryDirectory(prefix=".crest_kernel_", dir=here) as temporary:
         tmp = Path(temporary)
         kernels = tmp / "kernels"
@@ -49,7 +53,7 @@ def execute_cells(cells):
         (spec / "kernel.json").write_text(json.dumps(config), encoding="utf-8")
         manager = KernelManager(kernel_name="crest-f7", connection_file=str(tmp / "connection.json"),
                                 kernel_spec_manager=KernelSpecManager(kernel_dirs=[str(kernels)], ensure_native_kernel=False))
-        env = dict(os.environ, CREST_TUTORIAL_OUTPUT=str(figure_dir),
+        env = dict(os.environ, CREST_DATA_ROOT=str(data_root), CREST_TUTORIAL_OUTPUT=str(figure_dir),
                    IPYTHONDIR=str(tmp / "ipython"), JUPYTER_RUNTIME_DIR=str(tmp),
                    MKL_NUM_THREADS="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
         with (tmp / "kernel.log").open("w", encoding="utf-8") as log:

@@ -17,19 +17,19 @@ def main():
     args = parser.parse_args()
     if args.data_root is None:
         parser.error("Set --data-root or CREST_DATA_ROOT")
-    args.output.mkdir(parents=True, exist_ok=True)
 
     # Also make the sibling package available when Python runs in isolated mode.
     sys.path.insert(0, str(HERE))
     from crest_spatial.analysis import align_cells, summarize_clusters, summarize_regions
     from crest_spatial.inputs import load_frozen_inputs
     from crest_spatial.plots import render_regions, render_whole_section
-    from crest_spatial.results import ROI_CENTROIDS, WHOLE_SECTION, write_results
+    from crest_spatial.results import ROI_CENTROIDS, WHOLE_SECTION, begin_output, write_results
 
     inputs = load_frozen_inputs(args.data_root)
     cells = align_cells(inputs)
     clusters = summarize_clusters(cells)
     regions = summarize_regions(cells, clusters, inputs.rois)
+    begin_output(args.output)
     render_whole_section(cells, clusters, regions, args.output / WHOLE_SECTION)
     render_regions(cells, clusters, regions, args.output / ROI_CENTROIDS)
     report = write_results(args.output, inputs, cells, clusters, regions)

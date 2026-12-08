@@ -32,9 +32,12 @@ if not (tutorial / "crest_spatial").is_dir():
 if not (tutorial / "crest_spatial").is_dir():
     raise RuntimeError("Start Jupyter from the repository root or tutorial directory.")
 sys.path.insert(0, str(tutorial))
-data_root = Path(os.environ["CREST_DATA_ROOT"])
-output = Path(os.environ["CREST_TUTORIAL_OUTPUT"])
-output.mkdir(parents=True, exist_ok=True)
+data_location = os.environ.get("CREST_DATA_ROOT", "")
+output_location = os.environ.get("CREST_TUTORIAL_OUTPUT", "")
+if not data_location.strip() or not output_location.strip():
+    raise ValueError("Set CREST_DATA_ROOT and CREST_TUTORIAL_OUTPUT before launching Jupyter.")
+data_root = Path(data_location).expanduser()
+output = Path(output_location).expanduser()
 
 # %% [markdown]
 ## 2. Load and verify the frozen inputs
@@ -77,8 +80,9 @@ print(clusters.counts.to_string(index=False))
 # %%
 from IPython.display import Image, display
 from crest_spatial.plots import render_regions, render_whole_section
-from crest_spatial.results import ROI_CENTROIDS, WHOLE_SECTION, write_results
+from crest_spatial.results import ROI_CENTROIDS, WHOLE_SECTION, begin_output, write_results
 
+begin_output(output)
 whole_plot = render_whole_section(cells, clusters, regions, output / WHOLE_SECTION)
 display(Image(filename=str(whole_plot)))
 
@@ -91,6 +95,7 @@ display(Image(filename=str(whole_plot)))
 
 # %%
 print(regions.counts.to_string(index=False))
+begin_output(output)
 roi_plot = render_regions(cells, clusters, regions, output / ROI_CENTROIDS)
 display(Image(filename=str(roi_plot)))
 
