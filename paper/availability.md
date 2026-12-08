@@ -61,7 +61,7 @@ the same frozen inputs. The delivery acceptance receipt pairs the exact checkout
 gives the versions verified for figure replay, including Python 3.9.23,
 Matplotlib 3.9.4, NumPy 1.24.4, pandas 2.3.1, SciPy 1.13.1, openpyxl 3.1.5,
 and PyMuPDF 1.24.14. The [renderer guide](README.md) and the separate
-[tutorial instructions](../tutorial/README.md) describe the two entry points. The [recorded method settings](method-settings.md)
+[tutorial instructions](../tutorial/spatial.md) describe the two entry points. The [recorded method settings](method-settings.md)
 summarize preprocessing, original fit arguments, and the roles of the datasets.
 
 ## Author handoff

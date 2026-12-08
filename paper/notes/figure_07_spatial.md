@@ -12,7 +12,7 @@ The frozen v17 renderer and its pinned v15/v13 readers reproduce panels a–h. T
 
 The detailed `qa.json` reports matching pixel fingerprints for all 23 raster objects, text frequencies, page dimensions, and comparisons with two PDF engines. At 144 dpi, MuPDF reports channel differences in 48 of 1,274,208 pixels, with a maximum of 8/255. Poppler reports a maximum difference of 1/255. Differences lie within edited text and the edges of white backgrounds. The publisher and reproduction PDF hashes are recorded separately. The v17 source and reconstructed layout are archived. The exact historical post-processing script used for journal layout remains unidentified.
 
-See the [spatial tutorial](../../tutorial/README.md) for a walk-through using the saved Figure 7 results.
+See the [spatial tutorial](../../tutorial/spatial.md) for a walk-through using the saved Figure 7 results.
 
 ## Verify this figure
 

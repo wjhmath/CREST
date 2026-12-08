@@ -1,44 +1,47 @@
-# Inspect saved CREST calls in human pancreas scRNA-seq
+# Human pancreas scRNA-seq
 
-This example uses the saved cell assignments from [GSE84133](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84133) in Figure 4. It runs on CPU with Python 3 and uses one 122,142-byte table from the [frozen release bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
+Inspect saved CREST calls in the [GSE84133](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84133) pancreas dataset, then locate the R3 and R12 beta-cell groups on the saved t-SNE coordinates.
 
-## Extract and check the example table
+## 1. Choose a workflow
 
-Set `archive` to the downloaded archive on your compute host.
+This worked case uses the frozen Figure 4 table. Follow the [CPU environment and archive setup](../tutorial/README.md). Open the [Notebook](../tutorial/pancreas.ipynb) in that environment, or run this from the checkout.
 
 ```bash
 archive="/path/to/CREST_experimental_reproduction_20261208.tar.gz"
-member="CREST_experimental_reproduction_20261208/payload/RARECELL/scRareCell/paper_figures/Figure4_pancreas/runs/reference_style_v3/20261005_212641_76459/source_data/cell_coordinates_and_labels.csv.gz"
-table="pancreas-example/cell_coordinates_and_labels.csv.gz"
-mkdir -p pancreas-example
-tar -xOzf "$archive" "$member" > "$table"
-printf '%s  %s\n' '8be371bbcbd15494089fcc17a7adde88eebc5adf661f60caee65a991a5deb8a9' "$table" | sha256sum -c -
+python -I -B tutorial/run_example.py pancreas --archive "$archive" --output outputs/tutorials/pancreas
 ```
 
-## Read the cell-level results
+## 2. Check the cell-level input
+
+The runner verifies the [locked SHA-256](../paper/manifests/frozen_inputs.tsv) of `cell_coordinates_and_labels.csv.gz` before loading it. The source table gives a cell ID, a reference annotation, a saved CREST cluster and rare-cell flag, a display alias and two t-SNE coordinates for each of 8,569 cells.
+
+## 3. Interpret the results
+
+| Group | Cells | Reference beta cells | Saved rare calls |
+| --- | ---: | ---: | ---: |
+| All cells | 8,569 | 2,525 | 3,017 |
+| R3 | 375 | 374 | 375 |
+| R12 | 176 | 175 | 176 |
+| Other cells | 8,018 | 1,976 | 2,466 |
+
+Open `plot.png` for the all-cell overview and the beta-cell subset. The left panel colors saved rare calls and the right highlights R3 and R12 within reference beta cells. The 3,017 calls cover the full dataset. The R3 and R12 row counts describe two saved display groups. Use `summary.csv` for the counts and `validation.json` for the input and output hashes.
+
+See [Figure 4](../paper/reference/F4.pdf) for the full pancreas analysis and the [Figure 4 replay](../paper/notes/figure_04_pancreas.md) for its inputs. The [real-data benchmark](../paper/notes/figure_03_real_benchmarks.md) includes the mouse retina case.
+
+## Run CREST on your own counts
+
+Use the [method installation](../README.md#install). In your H5AD, put unnormalized counts in `.X`, with cells in rows and genes in columns. Preserve the original cell IDs in `.obs_names` and gene IDs in `.var_names`. The CPU preflight checks that the file and metadata match the method's input contract.
 
 ```bash
-python - "$table" <<'PY'
-import csv
-import gzip
-import sys
-from collections import Counter
-
-with gzip.open(sys.argv[1], "rt", newline="") as table:
-    calls = Counter(row["is_rare_pred"] for row in csv.DictReader(table))
-
-print(f"Cells: {sum(calls.values()):,}")
-print(f"Rare calls: {calls['1']:,}")
-print(f"Other cells: {calls['0']:,}")
-PY
+input="/path/to/counts.h5ad"
+python -m crest --check-input --input "$input"
 ```
 
-The saved table yields these counts.
+To fit the model to that input on a CUDA GPU, run the command below. Use `cell_id_obs` to join the resulting `predicted_cluster` and `is_rare_pred` columns back to your observations.
 
-```text
-Cells: 8,569
-Rare calls: 3,017
-Other cells: 5,552
+```bash
+python -m crest my_sample --input "$input" --output-dir results
+head -n 5 results/my_sample/result.csv
 ```
 
-The archived table pairs each `cell_id` with a `predicted_label`, an `is_rare_pred` flag and the two saved t-SNE coordinates. The counts above cover all saved calls in this dataset. The [accepted PDF](../paper/reference/F4.pdf) shows the human-pancreas case, and the [Figure 4 instructions](../paper/README.md#reproduce-one-figure) reproduce it using the complete frozen inputs. To fit CREST to your own H5AD file, follow the [method quickstart](../README.md#run-crest-on-scrna-seq-counts).
+The [method guide](method.md) describes optional reference labels, supported inputs and outputs.

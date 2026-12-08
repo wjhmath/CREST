@@ -35,6 +35,6 @@ Open `results/sample/result.csv`. The key columns are `cell_id_obs` (AnnData cel
 
 ## Examples and paper figures
 
-- [Human pancreas single-cell example](docs/single-cell-example.md) · inspect saved CREST calls for 8,569 cells and reproduce the paper figure.
+- [Single-cell RNA-seq tutorial](docs/single-cell-example.md) · inspect saved rare-cell calls and the R3/R12 beta-cell groups in human pancreas.
 - [Paper reproduction](paper/README.md) · redraw and verify the 11 experimental figures from the frozen [release bundle](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
-- [Xenium spatial tutorial](tutorial/README.md) · map saved mouse-brain clusters onto tissue.
+- [All tutorials](tutorial/README.md) · human pancreas scRNA-seq, aorta single-cell proteomics, mouse brain Xenium, and melanoma clone recovery.

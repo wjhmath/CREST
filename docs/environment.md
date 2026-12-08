@@ -20,7 +20,7 @@ python_bin="$CREST_ENV_PREFIX/bin/python"
 "$python_bin" -m pip install -r "$checkout/environment/replay-extra.txt"
 ```
 
-[The tutorial](../tutorial/README.md) uses NumPy, pandas, Matplotlib and
+[The tutorial](../tutorial/spatial.md) uses NumPy, pandas, Matplotlib and
 Liberation Sans. Its notebook uses Jupyter Client and IPython Kernel.
 [Paper replay](../paper/README.md) uses Git, Bash, GNU `sha256sum` and `strace` on the command path. Install Poppler for `pdftoppm`. A C compiler builds the relocation adapter when replaying from an extracted archive.
 
