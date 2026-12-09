@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-if [[ -n "${CREST_ENV_PREFIX:-}" ]]; then
-    python="$CREST_ENV_PREFIX/bin/python"
-else
-    python="$(command -v python3)"
-fi
-exec "$python" -I -B "$repo/paper/replay.py" "$@"
