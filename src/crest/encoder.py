@@ -1,5 +1,5 @@
 """
-The scRareCell encoder.
+The CREST encoder.
 
 Implementation sources
   1. PruneLinear        ← ConMix: models/resnet_prune.py → class prune_conv2d
@@ -204,7 +204,7 @@ def _weights_init(m):
 
 class ScEncoder(nn.Module):
     """
-    Encode single-cell expression for scRareCell.
+    Encode single-cell expression for CREST.
     The default dimensions follow scDeepCluster from input_dim through 256 and 64 to 32.
     PruneLinear, batch_norm_multiple, and set_prune_flag follow ConMix.
     """

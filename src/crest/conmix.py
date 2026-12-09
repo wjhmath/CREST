@@ -11,7 +11,8 @@ def train_ConMix(train_loader, model, optimizer, epoch, args=None, updateLR=Fals
         if updateLR:
             scheduler.step()
 
-        inputs = inputs.cuda(non_blocking=True)
+        device = next(model.parameters()).device
+        inputs = inputs.to(device, non_blocking=(device.type == "cuda"))
         input1 = inputs[:, 0, ...]
         input2 = inputs[:, 1, ...]
         model.train()
@@ -49,7 +50,7 @@ def train_ConMix(train_loader, model, optimizer, epoch, args=None, updateLR=Fals
 # The loss function below is carried over from ConMix.
 def generateLoss(feature1, feature2, random_labels, temperature, n_labels):
     n_samples = len(random_labels)
-    weight = torch.zeros([n_labels, n_samples]).cuda(non_blocking=True)
+    weight = torch.zeros([n_labels, n_samples], device=feature1.device)
     weight[random_labels, torch.arange(n_samples)] = 1
     weight = weight[torch.sum(weight, dim=1) != 0]
     weight = torch.nn.functional.normalize(weight, p=1, dim=1)  # l1 normalization

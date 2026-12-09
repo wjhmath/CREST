@@ -1,5 +1,5 @@
 """
-Load and preprocess single-cell data for scRareCell.
+Load and preprocess single-cell data for CREST.
 
 The dataset performs the following steps.
   - Read h5ad files.

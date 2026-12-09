@@ -4,25 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crest-rarecell"
-version = "0.1.dev0"
-description = "Rare-cell population identification from single-cell expression data"
+version = "1.0.0"
+description = "CREST: Complementary representation fusion and ensemble consensus for rare cell population identification"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 dependencies = [
-    "anndata",
-    "h5py",
-    "igraph",
-    "leidenalg",
-    "munkres",
-    "numpy",
-    "pandas",
-    "scanpy",
-    "scikit-learn",
-    "scikit-misc",
-    "scipy",
-    "torch",
+    "anndata>=0.10.0",
+    "h5py>=3.10.0",
+    "igraph>=0.10.0",
+    "leidenalg>=0.10.0",
+    "matplotlib>=3.7.0",
+    "munkres>=1.1.4",
+    "numpy>=1.24.0,<2.0",
+    "pandas>=2.0.0",
+    "scanpy>=1.9.0",
+    "scikit-learn>=1.3.0",
+    "scikit-misc>=0.3.0",
+    "scipy>=1.11.0",
+    "torch>=1.13.1",
 ]
 
 [project.scripts]
+crest = "crest.cli:main"
 crest-method = "crest.cli:main"
 
 [tool.setuptools.packages.find]

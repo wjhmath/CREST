@@ -47,7 +47,8 @@ def train_prune(train_loader, model, optimizer, scheduler, epoch, log, args=None
 
         scheduler.step()
 
-        inputs = inputs.cuda(non_blocking=True)
+        device = next(model.parameters()).device
+        inputs = inputs.to(device, non_blocking=(device.type == "cuda"))
 
         inputs_1 = inputs[:, 0, ...]
         inputs_2 = inputs[:, 1, ...]
@@ -127,7 +128,8 @@ def train_noprune(train_loader, model, optimizer, scheduler, epoch, log, args=No
 
         scheduler.step()
 
-        inputs = inputs.cuda(non_blocking=True)
+        device = next(model.parameters()).device
+        inputs = inputs.to(device, non_blocking=(device.type == "cuda"))
 
         inputs_1 = inputs[:, 0, ...]
         inputs_2 = inputs[:, 1, ...]

@@ -65,7 +65,8 @@ class NormalizeByChannelMeanStd(nn.Module):
 
 def setup_seed(seed):
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     np.random.seed(seed)
     random.seed(seed)
 
@@ -172,7 +173,7 @@ def nt_xent(x, t=0.5, features2=None):
     # print("temperature is {}".format(t))
     neg = torch.exp(torch.mm(out, out.t().contiguous()) / t)
 
-    mask = get_negative_mask(batch_size).cuda()
+    mask = get_negative_mask(batch_size).to(x.device)
     neg = neg.masked_select(mask).view(2 * batch_size, -1)
 
     # pos score

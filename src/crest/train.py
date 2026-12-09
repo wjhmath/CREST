@@ -1,16 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Run the unsupervised scRareCell v7 pipeline with the MKL threading fix.
+CREST training and unsupervised inference pipeline.
 
-Pipeline:
-  Phase 1 — SDCLR self-damage contrastive learning (30 epochs).
-  Phase 2 — ConMix representation-space Mixup (30 epochs).
-  Phase 3 — CL and PCA fusion, unsupervised Leiden clustering, and rare-cell detection.
-
-Version 7 omits the KL and soft clustering phase and the oracle Leiden search from v6.
-The training and inference pipeline is unsupervised.
-
-The MKL thread settings and explicit copies address a threading deadlock and PyTorch shared-memory issues.
+Stages:
+  Stage 1 — Pruning-guided contrastive learning (SDCLR, 30 epochs).
+  Stage 2 — Representation-level contrastive mixing (ConMix, 30 epochs).
+  Stage 3 — Adaptive complementary fusion (CL + PCA) and multi-resolution
+            Leiden consensus with Otsu thresholding.
 """
 
 # ═══════════════════════════════════════════════════════
@@ -56,7 +52,8 @@ def extract_cl_embeddings(model, eval_loader):
     with torch.no_grad():
         model.set_prune_flag(False)
         for inputs, _, _ in eval_loader:
-            z = model(inputs[:, 0, ...].cuda())
+            device = next(model.parameters()).device
+            z = model(inputs[:, 0, ...].to(device))
             z = F.normalize(z, dim=1)
             all_z.append(z.cpu().numpy())
     return np.concatenate(all_z)
@@ -300,7 +297,9 @@ def run(args):
     log.info(f"Input dim: {input_dim}, Cells: {len(dataset)}, Classes: {dataset.n_classes}")
 
     # Initialize the model.
-    model = ScEncoder(input_dim=input_dim, z_dim=args.z_dim).cuda()
+    device_req = getattr(args, "device", "auto")
+    device = torch.device("cuda" if (device_req == "auto" and torch.cuda.is_available()) or device_req == "cuda" else "cpu")
+    model = ScEncoder(input_dim=input_dim, z_dim=args.z_dim).to(device)
     log.info(f"Model params: {sum(p.numel() for p in model.parameters()):,}")
 
     total_epochs = args.phase1_epochs + args.phase2_epochs
@@ -526,13 +525,13 @@ def run(args):
     })
     result_df.to_csv(os.path.join(save_dir, 'result.csv'), index=False)
 
-    safe_name = str(getattr(args, 'experiment', 'scRareCell')).replace('/', '_')
+    safe_name = str(getattr(args, 'experiment', 'CREST')).replace('/', '_')
     result_df.to_csv(os.path.join(save_dir, f'{safe_name}_result.csv'), index=False)
 
     # runtime_log.json
     with open(os.path.join(save_dir, 'runtime_log.json'), 'w') as f:
         json.dump({
-            'status': 'OK', 'method': 'scRareCell',
+            'status': 'OK', 'method': 'CREST',
             'experiment_name': safe_name,
             'data_path': str(args.data_path),
             'save_dir': save_dir,
