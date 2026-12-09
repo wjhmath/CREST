@@ -1,6 +1,6 @@
 # CREST
 
-**CREST** (*Complementary representation fusion and ensemble consensus for rare cell population identification*) is an unsupervised deep learning framework that jointly resolves **complete global cell clustering** and **rare cell populations** (< 5% abundance) across single-cell RNA-seq, single-cell mass-spectrometry proteomics, and high-resolution spatial transcriptomics.
+**CREST** (*Complementary representation fusion and ensemble consensus for rare cell population identification*) is an unsupervised deep learning framework that jointly resolves **complete global cell clustering** and **rare cell populations** (< 5% abundance) across single-cell transcriptomics, spatial transcriptomics, and single-cell mass-spectrometry proteomics.
 
 <p align="center">
   <img src="assets/crest_overview.png" alt="Overview of the CREST framework" width="95%">
