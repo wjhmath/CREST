@@ -56,7 +56,9 @@ sc.pl.umap(adata, color=["crest_cluster", "crest_rare_cluster"])
 | `adata.obsm["X_crest"]` | Adaptively fused embedding (contrastive + PCA) for UMAP and downstream analysis |
 | `model.cluster_summary()` | Summary table listing every cluster, cell count, proportion (%), and `Rare` / `Major` status |
 
-## Tutorials
+## Tutorials & Documentation
+
+Interactive documentation website: **[https://wjhmath.github.io/CREST/](https://wjhmath.github.io/CREST/)**
 
 Step-by-step tutorials demonstrating how to identify and characterize rare cell clusters:
 
