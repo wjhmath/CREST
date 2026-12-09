@@ -77,14 +77,15 @@ crest sample_run --input sample.h5ad --modality rna --output-dir results
 
 ## Tutorials
 
-Standalone, end-to-end Jupyter notebooks covering all modalities analyzed in the manuscript are available in [`tutorials/`](tutorials/):
+Step-by-step standalone tutorials with code and rendered figures are available in [`tutorials/`](tutorials/) (click any tutorial to open its dedicated page):
 
-| Tutorial | Modality | Description |
-| --- | --- | --- |
-| [01_scRNAseq_rare_cells.ipynb](tutorials/01_scRNAseq_rare_cells.ipynb) | scRNA-seq / snRNA-seq | End-to-end rare cell & functional state detection (e.g., human pancreas `GSE84133`), UMAP, markers, and BPMS evaluation |
-| [02_single_cell_proteomics.ipynb](tutorials/02_single_cell_proteomics.ipynb) | Single-cell proteomics | Cell-wise median/MAD normalization and rare-state discovery in aortic root proteomics (`MSV000097486`) |
-| [03_spatial_transcriptomics_xenium.ipynb](tutorials/03_spatial_transcriptomics_xenium.ipynb) | Spatial transcriptomics | Expression-only CREST inference on 10x Xenium brain data with in situ anatomical mapping |
-| [04_clonal_lineage_melanoma.ipynb](tutorials/04_clonal_lineage_melanoma.ipynb) | Lineage-barcoded scRNA-seq | Pretreatment rare-state identification and clonal barcode alignment (`GSE279162`) |
+| # | Tutorial | Notebook | Modality |
+| --- | --- | --- | --- |
+| 1 | [scRNA-seq Quickstart (PBMC 3k)](tutorials/01_pbmc3k_quickstart.md) | [`.ipynb`](tutorials/01_pbmc3k_quickstart.ipynb) | scRNA-seq |
+| 2 | [Rare Cell Types & Functional States (Human Pancreas)](tutorials/02_pancreas_scrnaseq.md) | [`.ipynb`](tutorials/02_pancreas_scrnaseq.ipynb) | scRNA-seq |
+| 3 | [Single-Cell Mass-Spectrometry Proteomics (Mouse Aortic Root)](tutorials/03_proteomics_aorta.md) | [`.ipynb`](tutorials/03_proteomics_aorta.ipynb) | Single-cell proteomics |
+| 4 | [Spatial Transcriptomics (10x Xenium Mouse Brain)](tutorials/04_spatial_xenium_brain.md) | [`.ipynb`](tutorials/04_spatial_xenium_brain.ipynb) | Spatial transcriptomics |
+| 5 | [Pretreatment Rare States & Clonal Recovery (Melanoma)](tutorials/05_clonal_melanoma.md) | [`.ipynb`](tutorials/05_clonal_melanoma.ipynb) | Lineage-barcoded scRNA-seq |
 
 ## Paper Figure Reproduction
 

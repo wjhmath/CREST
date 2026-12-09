@@ -43,7 +43,7 @@ def train_mixing(train_loader, model, optimizer, epoch, args=None, updateLR=Fals
         # The DDP implementation multiplied this loss by the device count.
         loss.backward()
         optimizer.step()
-        if i == 0:
+        if i == 0 and getattr(args, "verbose", False):
             print("loss: {} in epoch {}".format(loss.detach().cpu(), epoch))
 
 # Group-level representation mixing contrastive loss.
