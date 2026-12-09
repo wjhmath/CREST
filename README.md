@@ -10,7 +10,7 @@
 
 Rare cell populations (comprising < 5% of profiled cells) are routinely masked by dominant lineages and technical noise in standard dimensionality reduction and clustering workflows. CREST resolves this trade-off in three unified stages without requiring cell-type labels, pre-specified cluster numbers, or spatial coordinates:
 
-1. **Two-stage imbalanced contrastive learning**: Stage 1 contrasts a full encoder against a dynamically 75%-weight-pruned pathway (SDCLR) to amplify rare-cell gradients; Stage 2 aligns random-group representation means across masked views (ConMix) to enrich rare neighborhood support.
+1. **Two-stage imbalanced contrastive learning**: Stage 1 contrasts a full encoder against a dynamically 75%-weight-pruned pathway to amplify rare-cell gradients; Stage 2 aligns random-group representation means across masked views to enrich rare neighborhood support.
 2. **Adaptive complementary representation fusion**: Automatically selects and concatenates normalized contrastive and PCA components across nine candidate dimension pairs using four unsupervised cluster-separability criteria.
 3. **Multi-resolution ensemble consensus**: Aggregates small-cluster (< 5%) memberships across 15 Leiden configurations and applies adaptive Otsu thresholding to jointly output binary rare-cell calls and a coherent global partition.
 

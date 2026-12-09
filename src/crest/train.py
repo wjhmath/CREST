@@ -3,8 +3,8 @@
 CREST training and unsupervised inference pipeline.
 
 Stages:
-  Stage 1 — Pruning-guided contrastive learning (SDCLR, 30 epochs).
-  Stage 2 — Representation-level contrastive mixing (ConMix, 30 epochs).
+  Stage 1 — Pruning-guided contrastive learning (30 epochs).
+  Stage 2 — Representation-level contrastive mixing (30 epochs).
   Stage 3 — Adaptive complementary fusion (CL + PCA) and multi-resolution
             Leiden consensus with Otsu thresholding.
 """
@@ -35,8 +35,8 @@ import anndata as ad
 from .encoder import ScEncoder
 from .dataset import ScDataset
 from .input_data import read_companion_cell_ids
-from .conmix import train_ConMix
-from .sdclr import train_prune
+from .mixing_cl import train_mixing
+from .pruning_cl import train_prune
 from .training_utils import logger, setup_seed
 
 
@@ -303,14 +303,14 @@ def run(args):
     log.info(f"Model params: {sum(p.numel() for p in model.parameters()):,}")
 
     total_epochs = args.phase1_epochs + args.phase2_epochs
-    log.info(f"Phase 1 (SDCLR):  epoch 1 ~ {args.phase1_epochs}")
-    log.info(f"Phase 2 (ConMix): epoch {args.phase1_epochs + 1} ~ {total_epochs}")
+    log.info(f"Stage 1 (Pruning-guided CL):  epoch 1 ~ {args.phase1_epochs}")
+    log.info(f"Stage 2 (Representation mixing): epoch {args.phase1_epochs + 1} ~ {total_epochs}")
 
     # ════════════════════════════════════════════════════
-    # Phase 1: SDCLR
+    # Stage 1: Pruning-guided CL
     # ════════════════════════════════════════════════════
     log.info("=" * 50)
-    log.info(f"Phase 1: SDCLR, {args.phase1_epochs} epochs")
+    log.info(f"Stage 1: Pruning-guided CL, {args.phase1_epochs} epochs")
     t_p1 = time.time()
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr,
                                 weight_decay=1e-4, momentum=0.9)
@@ -326,10 +326,10 @@ def run(args):
                     os.path.join(save_dir, 'phase1.pt'))
 
     # ════════════════════════════════════════════════════
-    # Phase 2: ConMix
+    # Stage 2: Representation mixing
     # ════════════════════════════════════════════════════
     log.info("=" * 50)
-    log.info(f"Phase 2: ConMix, {args.phase2_epochs} epochs")
+    log.info(f"Stage 2: Representation mixing, {args.phase2_epochs} epochs")
     t_p2 = time.time()
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr,
                                 weight_decay=1e-4, momentum=0.9)
@@ -337,7 +337,7 @@ def run(args):
         optimizer, T_max=args.phase2_epochs * len(train_loader), eta_min=1e-6)
 
     for epoch in range(args.phase1_epochs + 1, total_epochs + 1):
-        train_ConMix(train_loader, model, optimizer, epoch, args=args,
+        train_mixing(train_loader, model, optimizer, epoch, args=args,
                      updateLR=True, scheduler=scheduler)
 
     phase_times['phase2'] = time.time() - t_p2

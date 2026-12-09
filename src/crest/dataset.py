@@ -12,7 +12,6 @@ Implementation sources
   - giniIndexCalculation is copied from lines 21–27 of GiniClust3 gini.py.
   - HVG selection uses scanpy.pp.highly_variable_genes.
   - Normalization follows normalize() in scDeepCluster preprocess.py.
-  - The pair of augmentation transforms follows ConMix cifar10.py.
 """
 
 import numpy as np
@@ -145,7 +144,7 @@ class ScDataset(Dataset):
     Single-cell RNA-seq dataset for contrastive learning.
     
     Each __getitem__ call returns two independently augmented views
-    of the same cell (matching ConMix cifar10.py dual transform).
+    of the same cell.
     
     Args:
         data_path: path to .h5ad file
@@ -265,7 +264,7 @@ class ScDataset(Dataset):
             view1 = x
             view2 = x
         else:
-            # Apply two independent transforms, as in ConMix cifar10.py.
+            # Apply two independent masked views.
             view1 = augment(x, mask_prob=self.mask_prob, noise_sigma=self.noise_sigma)
             view2 = augment(x, mask_prob=self.mask_prob, noise_sigma=self.noise_sigma)
         

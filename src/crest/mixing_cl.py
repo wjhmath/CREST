@@ -5,8 +5,7 @@ from .training_utils import nt_xent
 # The DDP all-gather operation is needed only for training across devices.
 
 # The single-device function does not take the DDP rank or world_size arguments.
-# The original train_ConMix signature took those arguments before args.
-def train_ConMix(train_loader, model, optimizer, epoch, args=None, updateLR=False, scheduler=None):
+def train_mixing(train_loader, model, optimizer, epoch, args=None, updateLR=False, scheduler=None):
     for i, (inputs, target, idx) in enumerate(train_loader):
         if updateLR:
             scheduler.step()
@@ -47,7 +46,7 @@ def train_ConMix(train_loader, model, optimizer, epoch, args=None, updateLR=Fals
         if i == 0:
             print("loss: {} in epoch {}".format(loss.detach().cpu(), epoch))
 
-# The loss function below is carried over from ConMix.
+# Group-level representation mixing contrastive loss.
 def generateLoss(feature1, feature2, random_labels, temperature, n_labels):
     n_samples = len(random_labels)
     weight = torch.zeros([n_labels, n_samples], device=feature1.device)

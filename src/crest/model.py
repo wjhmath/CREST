@@ -16,7 +16,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from .conmix import train_ConMix
+from .mixing_cl import train_mixing
 from .encoder import ScEncoder
 from .preprocess import (
     MatrixDataset,
@@ -24,7 +24,7 @@ from .preprocess import (
     preprocess_rna,
     preprocess_spatial,
 )
-from .sdclr import train_prune
+from .pruning_cl import train_prune
 from .train import (
     adaptive_dim_fusion,
     extract_cl_embeddings,
@@ -69,9 +69,9 @@ class CREST:
     n_hvg : int, default=2000
         Number of highly variable genes for ``"rna"`` and ``"spatial"`` modalities.
     phase1_epochs : int, default=30
-        Number of Stage 1 (pruning-guided SDCLR) epochs.
+        Number of Stage 1 (pruning-guided contrastive learning) epochs.
     phase2_epochs : int, default=30
-        Number of Stage 2 (random-group ConMix) epochs.
+        Number of Stage 2 (representation-level contrastive mixing) epochs.
     batch_size : int, default=256
         Mini-batch size for contrastive training.
     lr : float, default=0.2
@@ -198,7 +198,7 @@ class CREST:
             rare_threshold=self.rare_threshold,
         )
 
-        # Stage 1: Pruning-guided contrastive learning (SDCLR)
+        # Stage 1: Pruning-guided contrastive learning
         log.info(
             f"[CREST] Stage 1/3: Pruning-guided contrastive learning "
             f"({self.phase1_epochs} epochs on {self.device})"
@@ -216,7 +216,7 @@ class CREST:
             train_prune(train_loader, model, optimizer, scheduler, epoch, log, args=args)
         phase1_sec = time.time() - t_p1
 
-        # Stage 2: Representation-level contrastive mixing (ConMix)
+        # Stage 2: Representation-level contrastive mixing
         log.info(
             f"[CREST] Stage 2/3: Representation-level contrastive mixing "
             f"({self.phase2_epochs} epochs on {self.device})"
@@ -232,7 +232,7 @@ class CREST:
         )
         total_epochs = self.phase1_epochs + self.phase2_epochs
         for epoch in range(self.phase1_epochs + 1, total_epochs + 1):
-            train_ConMix(
+            train_mixing(
                 train_loader,
                 model,
                 optimizer,

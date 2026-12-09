@@ -39,15 +39,15 @@ One recorded environment uses Python 3.9.23 on Linux x86_64, PyTorch 1.13.1+cu11
 
 | Parameter | Default | Role |
 | --- | --- | --- |
-| `--phase1_epochs`, `--phase2_epochs` | 30, 30 | Epochs for SDCLR and ConMix, respectively |
+| `--phase1_epochs`, `--phase2_epochs` | 30, 30 | Epochs for Stage 1 and Stage 2 contrastive training |
 | `--batch_size`, `--lr` | 256, 0.2 | Mini-batch size and initial learning rate |
-| `--temperature`, `--tag_num` | 0.5, 50 | Contrastive temperature and number of ConMix tags |
+| `--temperature`, `--tag_num` | 0.5, 50 | Contrastive temperature and number of random groups for Stage 2 mixing |
 | `--seed`, `--num_workers` | 42, 0 | Random seed and data-loader worker count |
 | `--n_hvg`, `--n_gini` | 2000, 0 | Requested highly variable and high-Gini gene counts |
 | `--z_dim`, `--mask_prob` | 128, 0.3 | Embedding dimensions and feature masking probability |
 | `--prune_percent`, `--random_prune_percent` | 0.75, 0 | Magnitude and random pruning fractions |
 | `--rare_threshold` | 0.05 | Fraction threshold for predicted rarity |
-| `--print_freq` | 10 | SDCLR progress interval in batches |
+| `--print_freq` | 10 | Stage 1 progress interval in batches |
 | `--save_freq` | 30 | Accepted legacy argument; checkpoints are written at phase boundaries |
 | `--output-dir` | `save_dir` | Output root for experiment directories |
 

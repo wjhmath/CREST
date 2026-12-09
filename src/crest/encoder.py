@@ -2,16 +2,16 @@
 The CREST encoder.
 
 Implementation sources
-  1. PruneLinear        ← ConMix: models/resnet_prune.py → class prune_conv2d
-  2. batch_norm_multiple is copied from ConMix models/resnet_prune_multibn.py.
+  1. PruneLinear        ← CREST: models/resnet_prune.py → class prune_conv2d
+  2. batch_norm_multiple is copied from CREST models/resnet_prune_multibn.py.
   3. ScEncoder dimensions follow scDeepCluster buildNetwork and _enc_mu.
-     Its forward and pruning interfaces follow ConMix ResNet_s.
-     The linear, batch normalization, and ReLU order follows ConMix proj_head.
+     Its forward and pruning interfaces follow CREST ResNet_s.
+     The linear, batch normalization, and ReLU order follows CREST proj_head.
 
 Interface compatibility
   - PruneLinear exposes prune_mask for prune/mask.py.
   - ScEncoder provides set_prune_flag for prune/prune_simCLR.py.
-  - ScEncoder.forward returns [batch, z_dim] for ConMix.py.
+  - ScEncoder.forward returns [batch, z_dim] for CREST.py.
 """
 
 import torch
@@ -24,7 +24,6 @@ import torch.nn.init as init
 # PruneLinear
 # =============================================================================
 #
-# Original ConMix implementation from models/resnet_prune.py, lines 27–41.
 #
 # class prune_conv2d(nn.Conv2d):
 #     def __init__(self, *args, **kwargs):
@@ -69,12 +68,8 @@ class PruneLinear(nn.Linear):
 
 
 # =============================================================================
-# batch_norm_multiple, as implemented in ConMix
 # =============================================================================
 #
-# Original ConMix implementation from models/resnet_prune_multibn.py.
-# The implementation below is carried over from ConMix.
-# ConMix proj_head calls batch_norm_multiple(nn.BatchNorm1d, ...).
 # Passing nn.BatchNorm1d uses its existing interface.
 #
 
@@ -107,10 +102,8 @@ class batch_norm_multiple(nn.Module):
 
 
 # =============================================================================
-# _weights_init, as implemented in ConMix
 # =============================================================================
 #
-# Original ConMix initialization from models/resnet_s_cifar_prune_multibn.py, lines 30–32.
 # PruneLinear is a subclass of nn.Linear.
 # The original initializer therefore handles PruneLinear directly.
 #
@@ -142,7 +135,6 @@ def _weights_init(m):
 # The default encodeLayer=[256, 64] and z_dim=32 give the following sequence.
 #   Linear(input_dim, 256) → ReLU → Linear(256, 64) → ReLU → Linear(64, 32)
 #
-# Interface source — ConMix ResNet_s (models/resnet_s_cifar_prune_multibn.py)
 #
 # ResNet_s.__init__
 #   self.prune_flag = False                     # Retained.
@@ -165,7 +157,6 @@ def _weights_init(m):
 #       module.set_prune_flag(flag)
 #   for stage in [self.layer1, ...]:             # Replaced by iteration over fc1/fc2/fc3.
 #
-# Layer structure source — ConMix proj_head (models/resnet_prune_multibn.py)
 #
 # proj_head.__init__ with twoLayerProj=False
 #   self.fc1 = nn.Linear(ch, ch)                        # Uses bias.
@@ -182,18 +173,14 @@ def _weights_init(m):
 #   x = self.fc3(x) → self.bn3([x, bn_name])             # Batch normalization only.
 #   return x
 #
-# Changes relative to ConMix and scDeepCluster
 # 1. PruneLinear replaces convolution for expression vectors.
 # 2. Three PruneLinear layers replace the four ResNet stages, with scDeepCluster's [256, 64, 32] dimensions.
 # 3. nn.BatchNorm1d replaces nn.BatchNorm2d for dense layer outputs.
 # 4. The dataset handles preprocessing in place of ImageNet input normalization.
 # 5. Dense outputs are already vectors, so pooling and flattening are omitted.
 # 6. PruneLinear replaces the unpruned proj_head linear layers.
-#    SDCLR requires pruning support in every encoder layer.
 # 7. batch_norm_multiple extends the scDeepCluster encoder with batch normalization.
-#    Separate batch normalization tracks are part of SDCLR.
 #
-# Behavior retained from ConMix
 # - Selection of bn_name from prune_flag, as in ResNet_s.forward.
 # - The linear, batch normalization, and ReLU sequence from proj_head.forward.
 # - Final batch normalization without ReLU, as in proj_head.forward.
@@ -206,50 +193,42 @@ class ScEncoder(nn.Module):
     """
     Encode single-cell expression for CREST.
     The default dimensions follow scDeepCluster from input_dim through 256 and 64 to 32.
-    PruneLinear, batch_norm_multiple, and set_prune_flag follow ConMix.
+    PruneLinear, batch_norm_multiple, and set_prune_flag follow CREST.
     """
     def __init__(self, input_dim, encode_layers=[256, 64], z_dim=32,
                  bn_names=["nonprune", "prune"]):
         super(ScEncoder, self).__init__()
 
-        # Initialize the pruning flag and batch normalization names as in ConMix.
         self.prune_flag = False
         self.bn_names = bn_names
 
         # ---- Layer 1: input_dim → 256 ----
         # Follow the first linear layer of scDeepCluster buildNetwork.
         # Use PruneLinear to support pruning.
-        # Keep the bias used in ConMix proj_head.fc1.
         self.fc1 = PruneLinear(input_dim, encode_layers[0])
-        # Follow the batch normalization setup in ConMix proj_head.
         self.bn1 = batch_norm_multiple(nn.BatchNorm1d, encode_layers[0], bn_names=bn_names)
 
         # ---- Layer 2: 256 → 64 ----
         # Follow the second linear layer of scDeepCluster buildNetwork.
         # Use PruneLinear to support pruning.
-        # Omit bias as in ConMix proj_head.fc2.
         self.fc2 = PruneLinear(encode_layers[0], encode_layers[1], bias=False)
         self.bn2 = batch_norm_multiple(nn.BatchNorm1d, encode_layers[1], bn_names=bn_names)
 
         # Layer 3 projects the 64-dimensional layer to the 32-dimensional output.
         # Follow the scDeepCluster _enc_mu projection.
         # Use PruneLinear to support pruning.
-        # Omit bias as in ConMix proj_head.fc3.
-        # Apply batch normalization without ReLU as in ConMix proj_head.forward.
         self.fc3 = PruneLinear(encode_layers[1], z_dim, bias=False)
         self.bn3 = batch_norm_multiple(nn.BatchNorm1d, z_dim, bn_names=bn_names)
 
-        # Use the in-place ReLU from ConMix proj_head.__init__.
         self.relu = nn.ReLU(inplace=True)
 
-        # Initialize weights as in ConMix ResNet_s.__init__.
         self.apply(_weights_init)
 
     def forward(self, x):
         """
-        Select batch normalization as in ConMix ResNet_s.forward.
-        Follow the ConMix projection head's layer order, with no final ReLU.
-        The original train_prune and train_ConMix callers perform L2 normalization.
+        Select batch normalization as in CREST ResNet_s.forward.
+        Follow the CREST projection head's layer order, with no final ReLU.
+        The original train_prune and train_mixing callers perform L2 normalization.
 
         Input x has shape [batch_size, input_dim].
         Output z has shape [batch_size, z_dim].
@@ -260,7 +239,6 @@ class ScEncoder(nn.Module):
         else:
             bn_name = "nonprune"
 
-        # The layer order follows ConMix proj_head.forward.
         # Layer 1
         x = self.fc1(x)
         x = self.bn1([x, bn_name])
@@ -279,8 +257,8 @@ class ScEncoder(nn.Module):
 
     def set_prune_flag(self, flag):
         """
-        Propagate the pruning flag as in ConMix ResNet_s.set_prune_flag.
-        ConMix traverses prunable convolutions in conv1 and ResNet stages.
+        Propagate the pruning flag as in CREST ResNet_s.set_prune_flag.
+        CREST traverses prunable convolutions in conv1 and ResNet stages.
         The dense encoder traverses fc1/fc2/fc3 directly.
         """
         self.prune_flag = flag
@@ -291,7 +269,6 @@ class ScEncoder(nn.Module):
 # =============================================================================
 # Factory function
 # =============================================================================
-# Corresponds to prune_resnet18_dual() or resnet32_prune_dual_s() in ConMix.
 
 def sc_encoder(input_dim, encode_layers=[256, 64], z_dim=32):
     """Create a ScEncoder instance."""
