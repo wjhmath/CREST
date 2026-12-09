@@ -66,7 +66,7 @@ Step-by-step tutorials demonstrating how to identify and characterize rare cell 
 
 ## Paper Figure Reproduction
 
-Scripts and frozen manifests for reproducing all experimental figures in the manuscript are archived on the [`paper-reproduction`](https://github.com/wjhmath/CREST/tree/paper-reproduction) branch together with the frozen archive in Release [`reproduction-2026-12-08`](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
+Frozen inputs and reference figures for reproducing the manuscript experiments are provided in Release [`reproduction-2026-12-08`](https://github.com/wjhmath/CREST/releases/tag/reproduction-2026-12-08).
 
 ## Citation
 
