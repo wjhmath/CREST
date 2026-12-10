@@ -74,7 +74,15 @@ Frozen inputs and reference figures for reproducing the manuscript experiments a
 
 If you use CREST in your research, please cite:
 
-> *CREST: Complementary representation fusion and ensemble consensus for rare cell population identification.* (2026).
+> Wang, J., Zhang, Y., Wu, Y., Wu, Q., Li, J. & Li, Y. CREST: Complementary representation fusion and ensemble consensus for rare cell population identification. (2026).
+
+```bibtex
+@article{wang2026crest,
+  title   = {CREST: Complementary representation fusion and ensemble consensus for rare cell population identification},
+  author  = {Wang, Jiahe and Zhang, Yapu and Wu, Yan and Wu, Qiuqin and Li, Jingxian and Li, Yang},
+  year    = {2026}
+}
+```
 
 ## License
 

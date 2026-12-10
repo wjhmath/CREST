@@ -8,6 +8,14 @@ version = "1.0.0"
 description = "CREST: Complementary representation fusion and ensemble consensus for rare cell population identification"
 readme = "README.md"
 license = { file = "LICENSE" }
+authors = [
+    { name = "Jiahe Wang" },
+    { name = "Yapu Zhang" },
+    { name = "Yan Wu" },
+    { name = "Qiuqin Wu" },
+    { name = "Jingxian Li" },
+    { name = "Yang Li", email = "liyang_maths@bjut.edu.cn" },
+]
 requires-python = ">=3.9"
 dependencies = [
     "anndata>=0.10.0",

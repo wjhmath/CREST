@@ -1,5 +1,6 @@
 project = "CREST"
-author = "CREST Authors"
+author = "Jiahe Wang, Yapu Zhang, Yan Wu, Qiuqin Wu, Jingxian Li, Yang Li"
+copyright = "2026, Jiahe Wang, Yapu Zhang, Yan Wu, Qiuqin Wu, Jingxian Li, Yang Li"
 release = "1.0.0"
 
 extensions = [
